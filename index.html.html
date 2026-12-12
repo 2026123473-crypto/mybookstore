@@ -1,0 +1,3373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Content Management & Metadata -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Eva Bookstore — Shop fantasy, comic, fiction, education, biography, and mystery books with interactive cart and role-based customer & admin portals." />
+  <meta name="keywords" content="Eva Bookstore, bookstore, fantasy books, comic books, Demon Slayer, Lawak Kampus, Solo Leveling, shopping cart, IMS566" />
+  <meta name="author" content="Eva Bookstore" />
+  <title>Eva Bookstore — Online Bookshop, Cart &amp; Order Portal</title>
+
+  <!-- Tailwind CSS Framework -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js for Meaningful Data Visualisation -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Google Fonts: Cinzel for Display Headings, Inter for Crisp Readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Custom Tailwind Theme & Palette Configuration (#18336d, #923f08, #ae1818) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            arcaneNavy: '#18336d',
+            amberBronze: '#923f08',
+            crimsonSeal: '#ae1818',
+            parchment: '#fbf7ef',
+            parchmentCard: '#fffdf9',
+            inkDark: '#121b33',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle parchment background & typography */
+    body {
+      background-color: #fbf7ef;
+      color: #121b33;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-wizarding {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .arcane-banner-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(174, 24, 24, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(146, 63, 8, 0.35), transparent 50%),
+        linear-gradient(135deg, #10234d 0%, #18336d 55%, #0e1e40 100%);
+    }
+
+    .dashboard-hero-bg {
+      background:
+        linear-gradient(135deg, rgba(16, 35, 77, 0.86) 0%, rgba(24, 51, 109, 0.80) 55%, rgba(146, 63, 8, 0.75) 100%),
+        url('image_ca1dbc.png') center / cover no-repeat;
+    }
+
+    .gold-trim {
+      border-color: rgba(146, 63, 8, 0.35);
+    }
+
+    .wax-badge {
+      background: linear-gradient(135deg, #ae1818 0%, #7d0f0f 100%);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-parchment text-inkDark">
+
+  <!-- =====================================================================
+       TOP NAVIGATION BAR (Expanded Menus + Cart Badge + Log In)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-arcaneNavy text-white shadow-lg border-b-2 border-amberBronze">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand / Bookstore Logo -->
+        <button
+          type="button"
+          id="brandLogoBtn"
+          class="flex items-center gap-3 text-left focus:outline-none group min-h-[44px]"
+          aria-label="Eva Bookstore Home"
+        >
+          <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl wax-badge flex items-center justify-center shadow-md border border-amber-300/40 shrink-0">
+            <svg class="w-6 h-6 text-amber-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 19.5A2.5 2.5 0 0 1 4.5 17H11" />
+              <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v14H4.5A2.5 2.5 0 0 0 2 19.5V5.5Z" />
+              <path d="M22 19.5a2.5 2.5 0 0 0-2.5-2.5H13" />
+              <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v14h6.5a2.5 2.5 0 0 1 2.5 2.5V5.5Z" />
+              <path d="m18 2 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z" />
+            </svg>
+          </span>
+          <div>
+            <span class="font-wizarding text-lg sm:text-xl font-bold tracking-wider text-white block leading-tight">
+              EVA BOOKSTORE
+            </span>
+            <span class="text-[11px] uppercase tracking-widest text-amber-200/90 hidden sm:block">
+              Books, Comics &amp; Study Guides
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Menu (Expanded Menus) -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <button type="button" data-nav="dashboard" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition min-h-[44px]">
+            Dashboard
+          </button>
+          <button type="button" data-nav="catalog" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition min-h-[44px]">
+            Book Search
+          </button>
+          <button type="button" data-nav="bestsellers" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition min-h-[44px]">
+            Bestsellers &amp; Bundles
+          </button>
+          <button type="button" data-nav="cart" id="navCartBtn" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition min-h-[44px] flex items-center gap-1.5">
+            <span>My Cart</span>
+            <span id="desktopCartBadge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-crimsonSeal text-white">0</span>
+          </button>
+          <button type="button" data-nav="orders" id="navOrdersBtn" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition min-h-[44px]">
+            My Orders
+          </button>
+          <button type="button" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition min-h-[44px]">
+            About &amp; Help
+          </button>
+          <button type="button" data-nav="auth" id="navAuthBtn" class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold transition min-h-[44px] flex items-center gap-1.5">
+            <span>Log In</span>
+          </button>
+        </nav>
+
+        <!-- Mobile Quick Cart + Hamburger Menu Button -->
+        <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            data-nav="cart"
+            class="relative px-2 py-1.5 rounded-lg bg-amberBronze hover:bg-[#763205] text-white text-[11px] font-semibold flex items-center gap-1 min-h-[36px]"
+            aria-label="Open Shopping Cart"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6h13M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" />
+            </svg>
+            <span>Cart</span>
+            <span id="mobileCartBadge" class="px-1.5 py-0.5 rounded-full bg-crimsonSeal text-white text-[10px] leading-none font-bold">0</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white focus:outline-none focus:ring-2 focus:ring-amber-300 min-w-[40px] min-h-[40px] flex items-center justify-center"
+            aria-expanded="false"
+            aria-controls="mobileNavDrawer"
+            aria-label="Toggle Navigation Menu"
+          >
+            <svg id="hamburgerIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="closeIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden bg-[#112552] border-t border-amberBronze/50 px-4 py-3 space-y-1.5">
+      <button type="button" data-nav="dashboard" class="mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium flex items-center min-h-[44px]">
+        <span>Dashboard &amp; Analytics</span>
+      </button>
+      <button type="button" data-nav="catalog" class="mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium flex items-center min-h-[44px]">
+        <span>Book Search</span>
+      </button>
+      <button type="button" data-nav="bestsellers" class="mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium flex items-center min-h-[44px]">
+        <span>Bestsellers &amp; Bundles</span>
+      </button>
+      <button type="button" data-nav="cart" class="mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium flex items-center min-h-[44px]">
+        <span>Shopping Cart &amp; Edit</span>
+      </button>
+      <button type="button" data-nav="orders" id="mobileOrdersBtn" class="mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium flex items-center min-h-[44px]">
+        <span id="mobileOrdersLabel">My Orders</span>
+      </button>
+      <button type="button" data-nav="about" class="mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium flex items-center min-h-[44px]">
+        <span>About &amp; Store Guide</span>
+      </button>
+      <button type="button" data-nav="auth" id="mobileAuthBtn" class="mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium flex items-center min-h-[44px]">
+        <span id="mobileAuthLabel">Log In (Customer / Admin)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Active Session Status Ribbon -->
+  <div id="sessionBanner" class="bg-amberBronze/10 border-b border-amberBronze/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <span id="sessionDot" class="w-2.5 h-2.5 rounded-full bg-amberBronze inline-block"></span>
+        <span id="sessionText" class="font-medium text-inkDark">
+          Viewing as <strong>Guest Reader</strong> — Click <strong>Log In</strong> to access Customer or Admin features.
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          data-nav="cart"
+          class="text-arcaneNavy hover:text-amberBronze font-semibold underline underline-offset-2 focus:outline-none"
+        >
+          View Cart (<span id="ribbonCartCount">0</span>)
+        </button>
+        <button
+          type="button"
+          id="quickLoginShortcut"
+          class="text-crimsonSeal hover:text-amberBronze font-semibold underline underline-offset-2 focus:outline-none"
+        >
+          Log In
+        </button>
+        <button
+          type="button"
+          id="logoutBtn"
+          class="hidden px-2.5 py-1 rounded bg-crimsonSeal text-white text-xs font-semibold hover:bg-red-800 transition"
+        >
+          Log Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Toast / Alert Banner (Replaces alert() cleanly) -->
+  <div id="feedbackBox" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div id="feedbackInner" class="rounded-xl px-4 py-3 border flex items-center justify-between gap-4 text-sm shadow-sm">
+      <span id="feedbackMessage" class="font-medium"></span>
+      <button type="button" id="dismissFeedbackBtn" class="text-xs font-bold uppercase tracking-wider opacity-75 hover:opacity-100 px-2 py-1">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- =====================================================================
+         SECTION 1: LOG IN & REGISTER PAGE (Customer Log In vs Admin Log In)
+         ===================================================================== -->
+    <section id="view-auth" class="view-section hidden fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <!-- Left Column: Role Explanations & Quick Demo Accounts -->
+        <div class="lg:col-span-5 arcane-banner-bg text-white rounded-2xl p-6 sm:p-8 shadow-xl border border-amberBronze/40 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimsonSeal/90 text-white text-xs font-semibold tracking-wider uppercase">
+            <span>Eva Bookstore Access Portal</span>
+          </div>
+          <h1 class="font-wizarding text-2xl sm:text-3xl font-bold leading-snug">
+            Log In to Eva Bookstore
+          </h1>
+          <p class="text-blue-100/90 text-sm leading-relaxed">
+            Choose between <strong>Customer Log In</strong> to shop books and track your own orders, or <strong>Admin Log In</strong> to manage all customer orders and bookstore inventory.
+          </p>
+
+          <!-- Customer Demo Account Card -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/15 space-y-2 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-amber-200">1. Customer Demo Account</span>
+              <button
+                type="button"
+                id="fillCustomerDemoBtn"
+                class="px-2.5 py-1 rounded bg-amberBronze hover:bg-[#763205] text-white text-xs font-semibold transition"
+              >
+                Use Customer
+              </button>
+            </div>
+            <p class="text-xs text-blue-100">
+              Username: <code class="bg-black/30 px-1.5 py-0.5 rounded text-amber-200">daniel_lim</code>
+            </p>
+            <p class="text-xs text-blue-100">
+              Password: <code class="bg-black/30 px-1.5 py-0.5 rounded text-amber-200">Reader123!</code>
+            </p>
+            <p class="text-[11px] text-blue-200/80">
+              * Sees only their own placed orders.
+            </p>
+          </div>
+
+          <!-- Admin Demo Account Card -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/15 space-y-2 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-red-200">2. Admin Demo Account</span>
+              <button
+                type="button"
+                id="fillAdminDemoBtn"
+                class="px-2.5 py-1 rounded bg-crimsonSeal hover:bg-red-800 text-white text-xs font-semibold transition"
+              >
+                Use Admin
+              </button>
+            </div>
+            <p class="text-xs text-blue-100">
+              Username: <code class="bg-black/30 px-1.5 py-0.5 rounded text-amber-200">eva_admin</code>
+            </p>
+            <p class="text-xs text-blue-100">
+              Password: <code class="bg-black/30 px-1.5 py-0.5 rounded text-amber-200">Admin2026!</code>
+            </p>
+            <p class="text-[11px] text-blue-200/80">
+              * Full access to all customer orders &amp; status updates.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Log In (Customer / Admin) & New Customer Register -->
+        <div class="lg:col-span-7 bg-parchmentCard rounded-2xl p-6 sm:p-8 shadow-md border gold-trim">
+          <!-- Primary Mode Switcher: Log In vs Register -->
+          <div class="flex rounded-xl bg-parchment p-1 border border-amberBronze/25 mb-6">
+            <button
+              type="button"
+              id="tabLoginBtn"
+              class="w-1/2 py-2.5 rounded-lg text-sm font-semibold bg-arcaneNavy text-white shadow transition min-h-[44px]"
+            >
+              Log In
+            </button>
+            <button
+              type="button"
+              id="tabRegisterBtn"
+              class="w-1/2 py-2.5 rounded-lg text-sm font-semibold text-inkDark hover:bg-white/70 transition min-h-[44px]"
+            >
+              New Customer Register
+            </button>
+          </div>
+
+          <!-- Error / Success Box Inside Auth Form -->
+          <div id="authAlert" class="hidden mb-5 rounded-xl p-3.5 text-sm border" role="alert"></div>
+
+          <!-- UNIFIED LOG IN FORM WITH TWO OPTIONS (Customer Log In / Admin Log In) -->
+          <form id="loginForm" class="space-y-5" novalidate>
+            <div>
+              <span class="block text-sm font-semibold text-arcaneNavy mb-2">
+                Select Log In Option
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  id="roleOptionCustomer"
+                  class="flex items-center justify-between p-3.5 rounded-xl border-2 border-arcaneNavy bg-arcaneNavy/10 text-left transition min-h-[54px]"
+                >
+                  <div>
+                    <span class="block text-sm font-bold text-arcaneNavy">Customer Log In</span>
+                    <span class="block text-xs text-slate-600">Shop books &amp; view my orders</span>
+                  </div>
+                  <span id="checkCustomerBadge" class="w-5 h-5 rounded-full bg-arcaneNavy text-white text-xs flex items-center justify-center font-bold">&#10003;</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="roleOptionAdmin"
+                  class="flex items-center justify-between p-3.5 rounded-xl border-2 border-amberBronze/30 bg-white hover:bg-parchment text-left transition min-h-[54px]"
+                >
+                  <div>
+                    <span class="block text-sm font-bold text-crimsonSeal">Admin Log In</span>
+                    <span class="block text-xs text-slate-600">Access all customer orders</span>
+                  </div>
+                  <span id="checkAdminBadge" class="w-5 h-5 rounded-full border border-slate-300 text-transparent text-xs flex items-center justify-center font-bold">&#10003;</span>
+                </button>
+              </div>
+              <input type="hidden" id="selectedLoginRole" value="customer" />
+            </div>
+
+            <div>
+              <label for="loginUsername" class="block text-sm font-semibold text-arcaneNavy mb-1">
+                Username
+              </label>
+              <input
+                type="text"
+                id="loginUsername"
+                name="username"
+                placeholder="Enter customer or admin username"
+                class="w-full rounded-xl border border-amberBronze/35 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="loginPassword" class="block text-sm font-semibold text-arcaneNavy mb-1">
+                Password
+              </label>
+              <div class="relative">
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  placeholder="Enter your password"
+                  class="w-full rounded-xl border border-amberBronze/35 bg-white px-4 py-3 pr-16 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                  required
+                />
+                <button
+                  type="button"
+                  id="toggleLoginPass"
+                  class="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-semibold text-amberBronze hover:text-crimsonSeal px-2 py-1.5"
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="loginSubmitBtn"
+              class="w-full py-3.5 px-6 rounded-xl bg-arcaneNavy hover:bg-[#122652] text-white font-semibold text-sm shadow-md transition min-h-[44px]"
+            >
+              Log In as Customer
+            </button>
+          </form>
+
+          <!-- NEW CUSTOMER REGISTER FORM -->
+          <form id="registerForm" class="space-y-4 hidden" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="regFullName" class="block text-sm font-semibold text-arcaneNavy mb-1">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  id="regFullName"
+                  placeholder="e.g. Aisyah Rahman"
+                  class="w-full rounded-xl border border-amberBronze/35 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                />
+              </div>
+              <div>
+                <label for="regHouse" class="block text-sm font-semibold text-arcaneNavy mb-1">
+                  Favorite Book Genre
+                </label>
+                <select
+                  id="regHouse"
+                  class="w-full rounded-xl border border-amberBronze/35 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                >
+                  <option value="Fantasy">Fantasy</option>
+                  <option value="Comic">Comic</option>
+                  <option value="Fiction">Fiction</option>
+                  <option value="Education">Education</option>
+                  <option value="Mystery & Thriller">Mystery &amp; Thriller</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="regUsername" class="block text-sm font-semibold text-arcaneNavy mb-1">
+                Choose Username
+              </label>
+              <input
+                type="text"
+                id="regUsername"
+                placeholder="At least 4 characters"
+                class="w-full rounded-xl border border-amberBronze/35 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="regPassword" class="block text-sm font-semibold text-arcaneNavy mb-1">
+                  Create Password
+                </label>
+                <input
+                  type="password"
+                  id="regPassword"
+                  placeholder="Min. 6 characters"
+                  class="w-full rounded-xl border border-amberBronze/35 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                />
+              </div>
+              <div>
+                <label for="regConfirm" class="block text-sm font-semibold text-arcaneNavy mb-1">
+                  Confirm Password
+                </label>
+                <input
+                  type="password"
+                  id="regConfirm"
+                  placeholder="Repeat password"
+                  class="w-full rounded-xl border border-amberBronze/35 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-crimsonSeal hover:bg-red-800 text-white font-semibold text-sm shadow-md transition min-h-[44px]"
+            >
+              Register Customer Account &amp; Log In
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: DASHBOARD PAGE (Default Landing View + Summary + Chart.js)
+         ===================================================================== -->
+    <section id="view-dashboard" class="view-section fade-in space-y-8">
+      <!-- Hero Banner -->
+      <div class="dashboard-hero-bg text-white rounded-2xl p-6 sm:p-8 lg:p-10 shadow-xl border border-amberBronze/40 relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-300/30 text-amber-200 text-xs font-semibold tracking-wider uppercase">
+              <span>Eva Bookstore • Online Store &amp; Inventory</span>
+            </div>
+            <h1 class="font-wizarding text-2xl sm:text-4xl font-bold tracking-wide leading-tight">
+              Eva Bookstore Dashboard
+            </h1>
+            <p class="text-sm sm:text-base text-blue-100/90 leading-relaxed">
+              Browse fantasy, manga &amp; comic series, fiction, education, and mystery titles, add books to your shopping cart, edit quantities anytime, and track your orders.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              data-nav="catalog"
+              class="px-5 py-3 rounded-xl bg-amberBronze hover:bg-[#773205] text-white font-semibold text-sm shadow-md transition min-h-[44px]"
+            >
+              Open Book Search
+            </button>
+            <button
+              type="button"
+              data-nav="cart"
+              class="px-5 py-3 rounded-xl bg-crimsonSeal hover:bg-red-800 text-white font-semibold text-sm shadow-md transition min-h-[44px]"
+            >
+              View Shopping Cart (<span id="heroCartCount">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards (4-Card Responsive Grid) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-parchmentCard rounded-2xl p-5 border gold-trim shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-arcaneNavy">Total Book Titles</span>
+            <span class="w-8 h-8 rounded-lg bg-arcaneNavy/10 text-arcaneNavy flex items-center justify-center font-bold text-sm">1</span>
+          </div>
+          <p id="kpiTotalTitles" class="text-3xl font-bold text-inkDark">37</p>
+          <p class="text-xs text-slate-600 mt-1">Across 5 book categories</p>
+        </div>
+
+        <div class="bg-parchmentCard rounded-2xl p-5 border gold-trim shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-amberBronze">Books in Stock</span>
+            <span class="w-8 h-8 rounded-lg bg-amberBronze/15 text-amberBronze flex items-center justify-center font-bold text-sm">2</span>
+          </div>
+          <p id="kpiTotalCopies" class="text-3xl font-bold text-inkDark">1052</p>
+          <p class="text-xs text-slate-600 mt-1"><span id="kpiLowStockCount" class="font-semibold text-crimsonSeal">2</span> titles running low</p>
+        </div>
+
+        <div class="bg-parchmentCard rounded-2xl p-5 border gold-trim shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-crimsonSeal">Items in Your Cart</span>
+            <span class="w-8 h-8 rounded-lg bg-crimsonSeal/15 text-crimsonSeal flex items-center justify-center font-bold text-sm">3</span>
+          </div>
+          <p id="kpiCartItems" class="text-3xl font-bold text-inkDark">0</p>
+          <p class="text-xs text-slate-600 mt-1">Subtotal: <span id="kpiCartSubtotal" class="font-semibold text-arcaneNavy">RM 0</span></p>
+        </div>
+
+        <div class="bg-parchmentCard rounded-2xl p-5 border gold-trim shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span id="kpiOrdersTitle" class="text-xs font-bold uppercase tracking-wider text-arcaneNavy">Visible Orders</span>
+            <span class="w-8 h-8 rounded-lg bg-arcaneNavy/10 text-arcaneNavy flex items-center justify-center font-bold text-sm">4</span>
+          </div>
+          <p id="kpiActiveOrders" class="text-3xl font-bold text-inkDark">0</p>
+          <p id="kpiOrdersSub" class="text-xs text-slate-600 mt-1">Log in to view your orders</p>
+        </div>
+      </div>
+
+      <!-- Data Visualisation Section (Chart.js: Category Stock & Weekly Sales) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-parchmentCard rounded-2xl p-5 sm:p-6 border gold-trim shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-wizarding text-lg sm:text-xl font-bold text-arcaneNavy">
+                Book Stock &amp; Sales by Category
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Compare available copies and weekly sales across Fantasy, Comic, Fiction, Education, and Mystery.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="chartModeCopiesBtn"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-arcaneNavy text-white transition"
+              >
+                Copies in Stock
+              </button>
+              <button
+                type="button"
+                id="chartModeRevenueBtn"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment text-inkDark border border-amberBronze/30 hover:bg-white transition"
+              >
+                Sales (RM)
+              </button>
+            </div>
+          </div>
+
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="bookstoreChart" aria-label="Eva Bookstore Category Analytics Chart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-parchmentCard rounded-2xl p-5 sm:p-6 border gold-trim shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="font-wizarding text-lg sm:text-xl font-bold text-arcaneNavy mb-1">
+              Reader Category Share
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">
+              Percentage of customer purchases by book category.
+            </p>
+            <div class="relative h-48 w-full">
+              <canvas id="wingShareChart" aria-label="Reader Category Share Chart"></canvas>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-amberBronze/20 space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-medium">
+                <span class="w-3 h-3 rounded-full bg-arcaneNavy inline-block"></span>
+                Fantasy &amp; Mystery
+              </span>
+              <span class="font-bold text-arcaneNavy">45%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-medium">
+                <span class="w-3 h-3 rounded-full bg-amberBronze inline-block"></span>
+                Comic &amp; Fiction
+              </span>
+              <span class="font-bold text-amberBronze">33%</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 font-medium">
+                <span class="w-3 h-3 rounded-full bg-crimsonSeal inline-block"></span>
+                Education Books
+              </span>
+              <span class="font-bold text-crimsonSeal">22%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Preview of Featured Books -->
+      <div class="bg-parchmentCard rounded-2xl p-5 sm:p-6 border gold-trim shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-wizarding text-lg sm:text-xl font-bold text-arcaneNavy">
+            Featured Books — Quick Add to Cart
+          </h2>
+          <button
+            type="button"
+            data-nav="catalog"
+            id="featuredSeeAllLink"
+            class="text-sm font-semibold text-crimsonSeal hover:text-amberBronze underline underline-offset-2"
+          >
+            See full catalog (37 books) &rarr;
+          </button>
+        </div>
+        <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: BOOK SEARCH (Search, Category Filter & Add to Cart)
+         ===================================================================== -->
+    <section id="view-catalog" class="view-section hidden fade-in space-y-6">
+      <div class="bg-parchmentCard rounded-2xl p-6 border gold-trim shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amberBronze">Menu 02 &bull; Book Search &amp; Inventory</span>
+            <h1 class="font-wizarding text-2xl sm:text-3xl font-bold text-arcaneNavy mt-1">
+              Book Search
+            </h1>
+            <p class="text-sm text-slate-600 mt-1">
+              Search by title or author, filter by category (including our full <strong>Comic &amp; Manga</strong> collection), and click <strong>Add to Cart</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+            <input
+              type="search"
+              id="catalogSearchInput"
+              placeholder="Search title or author..."
+              class="rounded-xl border border-amberBronze/35 bg-white px-4 py-2.5 text-sm w-full sm:w-56 focus:outline-none focus:ring-2 focus:ring-arcaneNavy min-h-[44px]"
+            />
+            <select
+              id="catalogCategoryFilter"
+              aria-label="Filter by Category"
+              class="rounded-xl border border-amberBronze/35 bg-white px-4 py-2.5 text-sm w-full sm:w-48 focus:outline-none focus:ring-2 focus:ring-arcaneNavy min-h-[44px]"
+            >
+              <option value="All">All Categories</option>
+              <option value="Fantasy">Fantasy</option>
+              <option value="Comic">Comic</option>
+              <option value="Fiction">Fiction</option>
+              <option value="Education">Education</option>
+              <option value="Mystery">Mystery</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsive Catalog Cards Grid -->
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+      <!-- Structured Inventory Table View -->
+      <div class="bg-parchmentCard rounded-2xl border gold-trim shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-amberBronze/20 flex items-center justify-between">
+          <h2 class="font-wizarding text-base sm:text-lg font-bold text-arcaneNavy">
+            Inventory Table
+          </h2>
+          <span id="catalogCountLabel" class="text-xs font-semibold text-slate-600">Showing 37 books</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-arcaneNavy text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4">Code</th>
+                <th class="py-3.5 px-4">Book Title</th>
+                <th class="py-3.5 px-4">Author</th>
+                <th class="py-3.5 px-4">Category</th>
+                <th class="py-3.5 px-4">Price</th>
+                <th class="py-3.5 px-4">Stock</th>
+                <th class="py-3.5 px-4 text-right">Cart Action</th>
+              </tr>
+            </thead>
+            <tbody id="catalogTableBody" class="divide-y divide-amberBronze/15"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: BESTSELLERS & VALUE BUNDLES (New Menu Item)
+         ===================================================================== -->
+    <section id="view-bestsellers" class="view-section hidden fade-in space-y-6">
+      <div class="arcane-banner-bg text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-amberBronze/40">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Menu 03 &bull; Curated Picks</span>
+        <h1 class="font-wizarding text-2xl sm:text-3xl font-bold mt-1">
+          Bestsellers &amp; Reader Value Packs
+        </h1>
+        <p class="text-sm text-blue-100/90 mt-2 max-w-2xl">
+          Discover top-rated books at Eva Bookstore or add multi-book starter sets directly to your shopping cart.
+        </p>
+      </div>
+
+      <!-- Value Bundle Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-parchmentCard rounded-2xl p-6 border gold-trim shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-arcaneNavy/10 text-arcaneNavy text-xs font-bold uppercase mb-2">
+              Fantasy Trilogy Pack
+            </span>
+            <h2 class="font-wizarding text-lg font-bold text-inkDark">
+              Dragon &amp; Fae Starter Set (3 Books)
+            </h2>
+            <p class="text-xs text-slate-600 mt-1">
+              Includes <em>A Court of Thorns and Roses</em>, <em>Fourth Wing</em>, and <em>Iron Flame</em>.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-amberBronze/20 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-500 block">Bundle Total</span>
+              <span class="text-lg font-bold text-crimsonSeal">RM 162</span>
+            </div>
+            <button
+              type="button"
+              id="addFantasyBundleBtn"
+              class="px-4 py-2.5 rounded-xl bg-arcaneNavy hover:bg-[#10234d] text-white text-xs font-semibold transition min-h-[42px]"
+            >
+              Add All 3 to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-parchmentCard rounded-2xl p-6 border gold-trim shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amberBronze/15 text-amberBronze text-xs font-bold uppercase mb-2">
+              Comic &amp; Manga Pack
+            </span>
+            <h2 class="font-wizarding text-lg font-bold text-inkDark">
+              Manga &amp; Lawak Kampus Set (3 Books)
+            </h2>
+            <p class="text-xs text-slate-600 mt-1">
+              Includes <em>Demon Slayer Vol. 1</em>, <em>Solo Leveling Vol. 1</em>, and <em>Lawak Kampus Jilid 50</em>.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-amberBronze/20 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-500 block">Bundle Total</span>
+              <span class="text-lg font-bold text-crimsonSeal">RM 113</span>
+            </div>
+            <button
+              type="button"
+              id="addComicBundleBtn"
+              class="px-4 py-2.5 rounded-xl bg-amberBronze hover:bg-[#763205] text-white text-xs font-semibold transition min-h-[42px]"
+            >
+              Add All 3 to Cart
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-parchmentCard rounded-2xl p-6 border gold-trim shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-crimsonSeal/15 text-crimsonSeal text-xs font-bold uppercase mb-2">
+              Student Study Pack
+            </span>
+            <h2 class="font-wizarding text-lg font-bold text-inkDark">
+              Academic Excellence Set (2 Books)
+            </h2>
+            <p class="text-xs text-slate-600 mt-1">
+              Includes <em>Principles of Modern Science &amp; Logic</em> and <em>World History Workbook</em>.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-amberBronze/20 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-500 block">Bundle Total</span>
+              <span class="text-lg font-bold text-crimsonSeal">RM 112</span>
+            </div>
+            <button
+              type="button"
+              id="addStudyBundleBtn"
+              class="px-4 py-2.5 rounded-xl bg-crimsonSeal hover:bg-red-800 text-white text-xs font-semibold transition min-h-[42px]"
+            >
+              Add Both to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Rated Individual Picks -->
+      <div class="bg-parchmentCard rounded-2xl p-6 border gold-trim shadow-sm">
+        <h2 class="font-wizarding text-lg sm:text-xl font-bold text-arcaneNavy mb-4">
+          Most Popular Individual Books
+        </h2>
+        <div id="bestsellersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: SHOPPING CART & EDIT CART PAGE (Add / Delete Products)
+         ===================================================================== -->
+    <section id="view-cart" class="view-section hidden fade-in space-y-6">
+      <!-- Header & Edit Mode Toggle -->
+      <div class="bg-parchmentCard rounded-2xl p-6 border gold-trim shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-crimsonSeal">Menu 04 &bull; Shopping Cart</span>
+          <h1 class="font-wizarding text-2xl sm:text-3xl font-bold text-arcaneNavy mt-1">
+            Your Shopping Cart
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            View your selected books, toggle <strong>Edit Cart</strong> to add more products or delete items, and place your order.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            id="toggleEditCartBtn"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amberBronze hover:bg-[#763205] text-white shadow transition min-h-[44px] flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            <span id="editCartBtnLabel">Edit Cart (Add / Delete Products)</span>
+          </button>
+
+          <button
+            type="button"
+            data-nav="catalog"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-parchment hover:bg-white text-arcaneNavy border border-amberBronze/35 transition min-h-[44px]"
+          >
+            + Book Search
+          </button>
+        </div>
+      </div>
+
+      <!-- Edit Cart Panel: Quick-Add Product Selector (Shown when Edit Mode is active) -->
+      <div id="editCartAddPanel" class="hidden bg-amberBronze/10 rounded-2xl p-5 border-2 border-amberBronze/40 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-wizarding text-base sm:text-lg font-bold text-arcaneNavy">
+              Edit Cart — Add Another Product or Remove Items Below
+            </h2>
+            <p class="text-xs text-slate-700">
+              Select any available book below to add it directly into your cart, or use the <strong>+</strong>, <strong>&minus;</strong>, and <strong>Delete</strong> controls in your cart list.
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amberBronze text-white text-xs font-bold uppercase">
+            Edit Mode Active
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <select
+            id="editCartProductSelect"
+            aria-label="Choose a book to add to cart"
+            class="flex-1 rounded-xl border border-amberBronze/40 bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy min-h-[44px]"
+          ></select>
+          <input
+            type="number"
+            id="editCartQtyInput"
+            min="1"
+            max="20"
+            value="1"
+            aria-label="Quantity to add"
+            class="w-full sm:w-24 rounded-xl border border-amberBronze/40 bg-white px-3 py-2.5 text-sm text-center font-semibold focus:outline-none focus:ring-2 focus:ring-arcaneNavy min-h-[44px]"
+          />
+          <button
+            type="button"
+            id="editCartQuickAddBtn"
+            class="px-5 py-2.5 rounded-xl bg-arcaneNavy hover:bg-[#10234d] text-white text-sm font-semibold transition min-h-[44px]"
+          >
+            + Add Product to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Cart Layout: Left Items List + Right Order Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Cart Items Table / Cards -->
+        <div class="lg:col-span-8 bg-parchmentCard rounded-2xl border gold-trim shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-amberBronze/20 flex items-center justify-between">
+            <h2 class="font-wizarding text-base sm:text-lg font-bold text-arcaneNavy">
+              Cart Items
+            </h2>
+            <button
+              type="button"
+              id="clearCartBtn"
+              class="text-xs font-semibold text-crimsonSeal hover:underline"
+            >
+              Delete All Items
+            </button>
+          </div>
+
+          <div id="cartItemsContainer" class="divide-y divide-amberBronze/15"></div>
+        </div>
+
+        <!-- Cart Summary & Place Order Card -->
+        <div class="lg:col-span-4 bg-parchmentCard rounded-2xl p-6 border gold-trim shadow-sm space-y-5">
+          <h2 class="font-wizarding text-lg font-bold text-arcaneNavy border-b border-amberBronze/20 pb-3">
+            Order Summary &amp; Checkout
+          </h2>
+
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between text-slate-700">
+              <span>Total Books:</span>
+              <span id="summaryTotalQty" class="font-semibold">0</span>
+            </div>
+            <div class="flex justify-between text-slate-700">
+              <span>Books Subtotal:</span>
+              <span id="summarySubtotal" class="font-semibold">RM 0</span>
+            </div>
+            <div class="flex justify-between text-slate-700">
+              <span>Delivery Fee:</span>
+              <span id="summaryShipping" class="font-semibold text-emerald-700">FREE</span>
+            </div>
+            <div class="pt-3 border-t border-amberBronze/20 flex justify-between text-base font-bold text-inkDark">
+              <span>Grand Total:</span>
+              <span id="summaryGrandTotal" class="text-crimsonSeal text-xl">RM 0</span>
+            </div>
+          </div>
+
+          <!-- Required Shipping & Payment Details Form -->
+          <div id="checkoutDetailsForm" class="bg-parchment rounded-xl p-4 border border-amberBronze/30 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-amberBronze/20 pb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-arcaneNavy">
+                Shipping &amp; Payment Details
+              </span>
+              <span class="text-[11px] font-semibold text-crimsonSeal">* All Required</span>
+            </div>
+
+            <div>
+              <label for="checkoutCustomerName" class="block text-xs font-semibold text-inkDark mb-1">
+                Recipient Full Name <span class="text-crimsonSeal">*</span>
+              </label>
+              <input
+                type="text"
+                id="checkoutCustomerName"
+                placeholder="e.g. Daniel Lim"
+                required
+                class="w-full rounded-lg border border-amberBronze/35 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+              />
+            </div>
+
+            <div>
+              <label for="checkoutPhone" class="block text-xs font-semibold text-inkDark mb-1">
+                Phone Number <span class="text-crimsonSeal">*</span>
+              </label>
+              <input
+                type="tel"
+                id="checkoutPhone"
+                placeholder="e.g. 012-345 6789"
+                required
+                class="w-full rounded-lg border border-amberBronze/35 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+              />
+            </div>
+
+            <div>
+              <label for="checkoutAddress" class="block text-xs font-semibold text-inkDark mb-1">
+                Delivery Street Address <span class="text-crimsonSeal">*</span>
+              </label>
+              <textarea
+                id="checkoutAddress"
+                rows="2"
+                placeholder="House/Unit No., Street Name, Taman / Neighbourhood"
+                required
+                class="w-full rounded-lg border border-amberBronze/35 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+              ></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="checkoutCity" class="block text-xs font-semibold text-inkDark mb-1">
+                  City &amp; Postcode <span class="text-crimsonSeal">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="checkoutCity"
+                  placeholder="e.g. Shah Alam, 40000"
+                  required
+                  class="w-full rounded-lg border border-amberBronze/35 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                />
+              </div>
+              <div>
+                <label for="checkoutState" class="block text-xs font-semibold text-inkDark mb-1">
+                  State <span class="text-crimsonSeal">*</span>
+                </label>
+                <select
+                  id="checkoutState"
+                  class="w-full rounded-lg border border-amberBronze/35 bg-white px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                >
+                  <option value="Selangor">Selangor</option>
+                  <option value="Kuala Lumpur">Kuala Lumpur</option>
+                  <option value="Putrajaya">Putrajaya</option>
+                  <option value="Johor">Johor</option>
+                  <option value="Penang">Penang</option>
+                  <option value="Perak">Perak</option>
+                  <option value="Negeri Sembilan">Negeri Sembilan</option>
+                  <option value="Melaka">Melaka</option>
+                  <option value="Kedah">Kedah</option>
+                  <option value="Pahang">Pahang</option>
+                  <option value="Terengganu">Terengganu</option>
+                  <option value="Kelantan">Kelantan</option>
+                  <option value="Perlis">Perlis</option>
+                  <option value="Sabah">Sabah</option>
+                  <option value="Sarawak">Sarawak</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="checkoutDeliveryMethod" class="block text-xs font-semibold text-inkDark mb-1">
+                Delivery Method <span class="text-crimsonSeal">*</span>
+              </label>
+              <select
+                id="checkoutDeliveryMethod"
+                class="w-full rounded-lg border border-amberBronze/35 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+              >
+                <option value="Standard Delivery (3–5 Days)">Standard Delivery (3–5 Days) — FREE</option>
+                <option value="Express Courier (1–2 Days)">Express Courier (1–2 Days) — RM 8</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="checkoutPaymentMethod" class="block text-xs font-semibold text-inkDark mb-1">
+                Payment Method <span class="text-crimsonSeal">*</span>
+              </label>
+              <select
+                id="checkoutPaymentMethod"
+                class="w-full rounded-lg border border-amberBronze/35 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+              >
+                <option value="">-- Select Payment Method --</option>
+                <option value="Online Banking (FPX)">Online Banking (FPX)</option>
+                <option value="Credit / Debit Card">Credit / Debit Card</option>
+                <option value="Touch 'n Go eWallet">Touch 'n Go eWallet</option>
+                <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+              </select>
+            </div>
+
+            <!-- Conditional Payment Detail Input -->
+            <div id="paymentExtraContainer" class="hidden pt-1 space-y-2 border-t border-amberBronze/15">
+              <div id="paymentFpxField" class="hidden">
+                <label for="checkoutFpxBank" class="block text-xs font-semibold text-arcaneNavy mb-1">
+                  Select FPX Bank <span class="text-crimsonSeal">*</span>
+                </label>
+                <select
+                  id="checkoutFpxBank"
+                  class="w-full rounded-lg border border-amberBronze/35 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                >
+                  <option value="">-- Choose Bank --</option>
+                  <option value="Maybank2u">Maybank2u</option>
+                  <option value="CIMB Clicks">CIMB Clicks</option>
+                  <option value="Public Bank">Public Bank</option>
+                  <option value="RHB Now">RHB Now</option>
+                  <option value="Bank Islam">Bank Islam</option>
+                </select>
+              </div>
+
+              <div id="paymentCardField" class="hidden space-y-2">
+                <div>
+                  <label for="checkoutCardNumber" class="block text-xs font-semibold text-arcaneNavy mb-1">
+                    Card Number (16 Digits) <span class="text-crimsonSeal">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="checkoutCardNumber"
+                    maxlength="19"
+                    placeholder="e.g. 4532 8810 2290 1140"
+                    class="w-full rounded-lg border border-amberBronze/35 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                  />
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    id="checkoutCardExpiry"
+                    maxlength="5"
+                    placeholder="MM/YY"
+                    class="w-full rounded-lg border border-amberBronze/35 bg-white px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                  />
+                  <input
+                    type="password"
+                    id="checkoutCardCvv"
+                    maxlength="4"
+                    placeholder="CVV"
+                    class="w-full rounded-lg border border-amberBronze/35 bg-white px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                  />
+                </div>
+              </div>
+
+              <div id="paymentEwalletField" class="hidden">
+                <label for="checkoutEwalletId" class="block text-xs font-semibold text-arcaneNavy mb-1">
+                  Touch 'n Go Registered Phone / ID <span class="text-crimsonSeal">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="checkoutEwalletId"
+                  placeholder="e.g. 012-345 6789"
+                  class="w-full rounded-lg border border-amberBronze/35 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-arcaneNavy"
+                />
+              </div>
+
+              <div id="paymentCodNote" class="hidden text-[11px] text-amberBronze bg-amberBronze/10 rounded-lg p-2.5 font-medium">
+                Pay in exact cash to the courier upon receiving your parcel at the delivery address above.
+              </div>
+            </div>
+
+            <p id="checkoutAuthHint" class="text-[11px] text-slate-600">
+              Tip: Log in as a Customer so your order is saved under your personal account.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="placeOrderBtn"
+            class="w-full py-3.5 px-6 rounded-xl bg-crimsonSeal hover:bg-red-800 text-white font-semibold text-sm shadow-md transition min-h-[46px]"
+          >
+            Place Order Now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: ORDERS LEDGER (Admin Sees All Orders | User Sees Only Their Own)
+         ===================================================================== -->
+    <section id="view-orders" class="view-section hidden fade-in space-y-6">
+      <div class="bg-parchmentCard rounded-2xl p-6 border gold-trim shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <span id="ordersAccessBadge" class="text-xs font-bold uppercase tracking-wider text-crimsonSeal">
+            Role-Based Order Access
+          </span>
+          <h1 id="ordersPageHeading" class="font-wizarding text-2xl sm:text-3xl font-bold text-arcaneNavy mt-1">
+            My Orders
+          </h1>
+          <p id="ordersPageDescription" class="text-sm text-slate-600 mt-1">
+            View your order history and delivery status.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-order-filter="All" class="order-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-arcaneNavy text-white min-h-[40px]">
+            All
+          </button>
+          <button type="button" data-order-filter="Preparing" class="order-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment text-inkDark border border-amberBronze/30 min-h-[40px]">
+            Preparing
+          </button>
+          <button type="button" data-order-filter="Shipped" class="order-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment text-inkDark border border-amberBronze/30 min-h-[40px]">
+            Shipped
+          </button>
+          <button type="button" data-order-filter="Delivered" class="order-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment text-inkDark border border-amberBronze/30 min-h-[40px]">
+            Delivered
+          </button>
+        </div>
+      </div>
+
+      <!-- Notice Banner when Guest is not logged in -->
+      <div id="guestOrdersNotice" class="hidden bg-parchmentCard rounded-2xl p-8 border gold-trim shadow-sm text-center space-y-4">
+        <h2 class="font-wizarding text-xl font-bold text-arcaneNavy">
+          Log In Required to View Orders
+        </h2>
+        <p class="text-sm text-slate-600 max-w-lg mx-auto">
+          For privacy, customers can only view their own orders, while only Admins can access all customer orders. Please log in to continue.
+        </p>
+        <div class="flex justify-center gap-3">
+          <button
+            type="button"
+            data-nav="auth"
+            class="px-5 py-2.5 rounded-xl bg-arcaneNavy hover:bg-[#10234d] text-white text-sm font-semibold transition min-h-[44px]"
+          >
+            Go to Log In (Customer / Admin)
+          </button>
+        </div>
+      </div>
+
+      <!-- Orders Table -->
+      <div id="ordersTableWrapper" class="bg-parchmentCard rounded-2xl border gold-trim shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-amberBronze text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4">Order ID</th>
+                <th class="py-3.5 px-4">Customer &amp; Phone</th>
+                <th class="py-3.5 px-4">Books Ordered</th>
+                <th class="py-3.5 px-4">Shipping Address</th>
+                <th class="py-3.5 px-4">Payment &amp; Total</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th id="ordersActionColHeader" class="py-3.5 px-4 text-right">Admin Control</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody" class="divide-y divide-amberBronze/15"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7: ABOUT & HELP GUIDE (With Bookstore & Reading Pictures)
+         ===================================================================== -->
+    <section id="view-about" class="view-section hidden fade-in space-y-6">
+      <!-- Featured Bookstore Hero Card with Photo -->
+      <div class="bg-parchmentCard rounded-2xl border gold-trim shadow-sm overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-amberBronze">Menu 06 &bull; Store Information &amp; FAQ</span>
+            <h1 class="font-wizarding text-2xl sm:text-3xl font-bold text-arcaneNavy leading-tight">
+              About Eva Bookstore &amp; Shopping Guide
+            </h1>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Welcome to <strong>Eva Bookstore</strong> — a cozy haven for readers, students, and comic collectors. We curate bestselling fantasy novels, iconic manga &amp; Malaysian comics like <em>Demon Slayer</em>, <em>Solo Leveling</em>, and <em>Lawak Kampus</em>, alongside modern fiction, mysteries, and academic study guides.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button
+                type="button"
+                data-nav="catalog"
+                class="px-4 py-2.5 rounded-xl bg-arcaneNavy hover:bg-[#10234d] text-white text-xs sm:text-sm font-semibold transition min-h-[42px]"
+              >
+                Explore All Books
+              </button>
+              <button
+                type="button"
+                onclick="document.getElementById('catalogCategoryFilter').value='Comic'; document.querySelector('[data-nav=\'catalog\']').click(); document.getElementById('catalogCategoryFilter').dispatchEvent(new Event('change'));"
+                class="px-4 py-2.5 rounded-xl bg-amberBronze hover:bg-[#763205] text-white text-xs sm:text-sm font-semibold transition min-h-[42px]"
+              >
+                Browse Comic Collection
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[280px] bg-arcaneNavy">
+            <img
+              src="image_ca1dbc.png"
+              alt="Eva Bookstore interior shelves and reading lounge"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80';"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#10234d]/80 via-transparent to-transparent flex items-end p-5">
+              <div class="text-white">
+                <span class="text-[11px] uppercase tracking-widest text-amber-200 font-semibold block">Est. 2026 &bull; Kuala Lumpur</span>
+                <p class="font-wizarding text-sm sm:text-base font-bold">Main Reading Hall &amp; Curated Shelves</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookstore Visual Gallery (3 Book Showcase Cards Using Added Book Covers) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-parchmentCard rounded-2xl border gold-trim shadow-sm overflow-hidden flex flex-col">
+          <div class="h-56 w-full overflow-hidden bg-parchment relative flex items-center justify-center p-3 border-b border-amberBronze/15">
+            <img
+              src="Fourth_wing.png"
+              alt="Fourth Wing Fantasy Book Cover at Eva Bookstore"
+              onerror="this.onerror=null;this.src='https://placehold.co/320x420/18336d/fde68a?text=Fantasy+Collection';"
+              class="h-full w-auto max-w-full object-contain rounded-lg shadow-md hover:scale-105 transition duration-300"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-arcaneNavy text-white text-[11px] font-bold uppercase">
+              Curated Shelves
+            </span>
+          </div>
+          <div class="p-5 space-y-2 flex-1">
+            <h2 class="font-wizarding text-base font-bold text-arcaneNavy">Fantasy, Fiction &amp; Mystery</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Handpicked international bestsellers from <em>Fourth Wing</em> and <em>Harry Potter</em> to gripping detective mysteries, organized for effortless browsing.
+            </p>
+          </div>
+        </article>
+
+        <article class="bg-parchmentCard rounded-2xl border gold-trim shadow-sm overflow-hidden flex flex-col">
+          <div class="h-56 w-full overflow-hidden bg-parchment relative flex items-center justify-center p-3 border-b border-amberBronze/15">
+            <img
+              src="DemonSlayer_1.png"
+              alt="Demon Slayer Vol. 1 Comic Book Cover"
+              onerror="this.onerror=null;this.src='https://placehold.co/320x420/923f08/ffffff?text=Comic+%26+Manga';"
+              class="h-full w-auto max-w-full object-contain rounded-lg shadow-md hover:scale-105 transition duration-300"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-amberBronze text-white text-[11px] font-bold uppercase">
+              Comic &amp; Manga Corner
+            </span>
+          </div>
+          <div class="p-5 space-y-2 flex-1">
+            <h2 class="font-wizarding text-base font-bold text-amberBronze">Manga &amp; Local Comics</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Featuring hit Japanese manga volumes (<em>Demon Slayer</em>, <em>Solo Leveling</em>) and beloved Malaysian humor series (<em>Lawak Kampus</em>).
+            </p>
+          </div>
+        </article>
+
+        <article class="bg-parchmentCard rounded-2xl border gold-trim shadow-sm overflow-hidden flex flex-col">
+          <div class="h-56 w-full overflow-hidden bg-parchment relative flex items-center justify-center p-3 border-b border-amberBronze/15">
+            <img
+              src="TheScienceBook.png"
+              alt="The Science Book Education Cover"
+              onerror="this.onerror=null;this.src='https://placehold.co/320x420/ae1818/ffffff?text=Study+%26+Education';"
+              class="h-full w-auto max-w-full object-contain rounded-lg shadow-md hover:scale-105 transition duration-300"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-crimsonSeal text-white text-[11px] font-bold uppercase">
+              Study &amp; Fast Delivery
+            </span>
+          </div>
+          <div class="p-5 space-y-2 flex-1">
+            <h2 class="font-wizarding text-base font-bold text-crimsonSeal">Academic Guides &amp; Support</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Essential science, math, English, and Malaysian history references paired with real-time order tracking from preparation to doorstep delivery.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3-Step Shopping & Portal Guide -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-parchmentCard rounded-2xl p-6 border gold-trim shadow-sm space-y-2">
+          <h2 class="font-wizarding text-base font-bold text-arcaneNavy">1. Add &amp; Edit Cart</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Click <strong>Add to Cart</strong> on any book card or table row. Open <strong>My Cart</strong> and click <strong>Edit Cart</strong> to add extra products, adjust quantities, or delete items.
+          </p>
+        </div>
+        <div class="bg-parchmentCard rounded-2xl p-6 border gold-trim shadow-sm space-y-2">
+          <h2 class="font-wizarding text-base font-bold text-amberBronze">2. Customer Account</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Log in using <strong>Customer Log In</strong> (or register a new account). Customers can place orders and view only their own personal order history.
+          </p>
+        </div>
+        <div class="bg-parchmentCard rounded-2xl p-6 border gold-trim shadow-sm space-y-2">
+          <h2 class="font-wizarding text-base font-bold text-crimsonSeal">3. Admin Access</h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Log in using <strong>Admin Log In</strong> to view every customer's order across the entire bookstore and update order status (Preparing &rarr; Shipped &rarr; Delivered).
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER & CONTENT MANAGEMENT METADATA
+       ===================================================================== -->
+  <footer class="bg-arcaneNavy text-white border-t-4 border-amberBronze mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+        <div class="space-y-2.5">
+          <h3 class="font-wizarding text-lg font-bold text-amber-200 tracking-wide">
+            EVA BOOKSTORE
+          </h3>
+          <p class="text-blue-100/85 text-xs sm:text-sm leading-relaxed">
+            Your neighborhood and online shop for fantasy, comic, fiction, education, and mystery books.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-wizarding text-sm font-bold uppercase tracking-wider text-amber-200">
+            Navigation Menu
+          </h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-blue-100/90">
+            <li><button type="button" data-nav="dashboard" class="hover:text-amber-300 transition">Dashboard &amp; Analytics</button></li>
+            <li><button type="button" data-nav="catalog" class="hover:text-amber-300 transition">Book Search</button></li>
+            <li><button type="button" data-nav="bestsellers" class="hover:text-amber-300 transition">Bestsellers &amp; Bundles</button></li>
+            <li><button type="button" data-nav="cart" class="hover:text-amber-300 transition">Shopping Cart &amp; Edit</button></li>
+            <li><button type="button" data-nav="orders" class="hover:text-amber-300 transition">Orders Portal</button></li>
+            <li><button type="button" data-nav="auth" class="hover:text-amber-300 transition">Log In (Customer / Admin)</button></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="font-wizarding text-sm font-bold uppercase tracking-wider text-amber-200">
+            Theme &amp; Content Metadata
+          </h4>
+          <div class="flex items-center gap-2 pt-1" title="Palette Swatches">
+            <span class="w-6 h-6 rounded-md bg-[#18336d] border border-white/40 inline-block" title="#18336d"></span>
+            <span class="w-6 h-6 rounded-md bg-[#923f08] border border-white/40 inline-block" title="#923f08"></span>
+            <span class="w-6 h-6 rounded-md bg-[#ae1818] border border-white/40 inline-block" title="#ae1818"></span>
+            <span class="text-xs text-blue-100/80 ml-1">#18336d &bull; #923f08 &bull; #ae1818</span>
+          </div>
+          <p class="text-xs text-blue-200/80">
+            IMS566 Web Design &amp; Content Management &bull; HTML5, CSS (Tailwind), JavaScript &amp; Chart.js
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/75">
+        <span>&copy; 2026 Eva Bookstore. All rights reserved.</span>
+        <span>Categories: Fantasy, Comic, Fiction, Education &amp; Mystery</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT: STATE, CART, AUTH, ROLE-BASED ORDERS & CHARTS
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Helper for reliable placeholder cover images
+      function coverUrl(label, bgHex, fgHex) {
+        const cleanText = encodeURIComponent(label);
+        return `https://placehold.co/320x420/${bgHex}/${fgHex}?text=${cleanText}`;
+      }
+
+      // -------------------------------------------------------------------
+      // 1. APPLICATION STATE & DATASETS
+      // -------------------------------------------------------------------
+      const state = {
+        currentView: 'dashboard',
+        chartMetric: 'copies',
+        orderFilter: 'All',
+        isCartEditing: false,
+        currentUser: null, // { username, name, role: 'customer' | 'admin', label }
+        cart: [], // [{ bookId, qty }]
+        registeredUsers: [
+          {
+            username: 'eva_admin',
+            password: 'Admin2026!',
+            name: 'Eva Tan',
+            role: 'admin',
+            label: 'Store Admin',
+          },
+          {
+            username: 'daniel_lim',
+            password: 'Reader123!',
+            name: 'Daniel Lim',
+            role: 'customer',
+            label: 'Customer',
+          },
+          {
+            username: 'nurul_huda',
+            password: 'Reader123!',
+            name: 'Nurul Huda',
+            role: 'customer',
+            label: 'Customer',
+          },
+        ],
+        tomes: [
+          {
+            id: 'BK-101',
+            title: 'A Court of Thorns and Roses',
+            author: 'Sarah J. Maas',
+            category: 'Fantasy',
+            price: 48,
+            stock: 34,
+            bestseller: true,
+            image: 'ACOTAR.png',
+          },
+          {
+            id: 'BK-102',
+            title: 'Fourth Wing',
+            author: 'Rebecca Yarros',
+            category: 'Fantasy',
+            price: 56,
+            stock: 8,
+            bestseller: true,
+            image: 'Fourth_wing.png',
+          },
+          {
+            id: 'BK-103',
+            title: 'Iron Flame',
+            author: 'Rebecca Yarros',
+            category: 'Fantasy',
+            price: 58,
+            stock: 19,
+            bestseller: false,
+            image: 'Iron_flame.png',
+          },
+          {
+            id: 'BK-104',
+            title: "Harry Potter and the Philosopher's Stone",
+            author: 'J.K. Rowling',
+            category: 'Fantasy',
+            price: 49,
+            stock: 30,
+            bestseller: true,
+            image: 'HarryPotter_and_the_Chamber_of_secret.png',
+          },
+          {
+            id: 'BK-105',
+            title: 'Harry Potter and the Chamber of Secrets',
+            author: 'J.K. Rowling',
+            category: 'Fantasy',
+            price: 49,
+            stock: 27,
+            bestseller: false,
+            image: 'HarryPotter_andtheChamberofSecrets.png',
+          },
+          {
+            id: 'BK-106',
+            title: 'Harry Potter and the Goblet of Fire',
+            author: 'J.K. Rowling',
+            category: 'Fantasy',
+            price: 55,
+            stock: 25,
+            bestseller: true,
+            image: 'HarryPotter_and_the_Goblet_of_fire.png',
+          },
+          {
+            id: 'BK-107',
+            title: 'Harry Potter and the Deathly Hallows',
+            author: 'J.K. Rowling',
+            category: 'Fantasy',
+            price: 59,
+            stock: 22,
+            bestseller: true,
+            image: 'HarryPotter_and_the_Deathly_Hollow.png',
+          },
+          {
+            id: 'BK-201',
+            title: 'Demon Slayer: Kimetsu no Yaiba, Vol. 1',
+            author: 'Koyoharu Gotouge',
+            category: 'Comic',
+            price: 42,
+            stock: 28,
+            bestseller: true,
+            image: 'DemonSlayer_1.png',
+          },
+          {
+            id: 'BK-202',
+            title: 'Demon Slayer: Kimetsu no Yaiba, Vol. 2',
+            author: 'Koyoharu Gotouge',
+            category: 'Comic',
+            price: 42,
+            stock: 24,
+            bestseller: false,
+            image: 'DemonSlayer_2.png',
+          },
+          {
+            id: 'BK-203',
+            title: 'Lawak Kampus: Jilid 01',
+            author: 'Keith & Zelo',
+            category: 'Comic',
+            price: 15,
+            stock: 45,
+            bestseller: false,
+            image: 'LawakKampus_01.png',
+          },
+          {
+            id: 'BK-204',
+            title: 'Lawak Kampus: Jilid 31',
+            author: 'Keith',
+            category: 'Comic',
+            price: 15,
+            stock: 38,
+            bestseller: false,
+            image: 'LawakKampus_31.png',
+          },
+          {
+            id: 'BK-205',
+            title: 'Lawak Kampus: Jilid 48',
+            author: 'Keith',
+            category: 'Comic',
+            price: 16,
+            stock: 32,
+            bestseller: false,
+            image: 'LawakKampus_48.jpg',
+          },
+          {
+            id: 'BK-206',
+            title: 'Lawak Kampus: Jilid 50',
+            author: 'Keith',
+            category: 'Comic',
+            price: 16,
+            stock: 40,
+            bestseller: true,
+            image: 'LawakKampus_50.png',
+          },
+          {
+            id: 'BK-207',
+            title: 'Lawak Kampus: Jilid 53',
+            author: 'Keith',
+            category: 'Comic',
+            price: 16,
+            stock: 35,
+            bestseller: false,
+            image: 'LawakKampus_53.jpg',
+          },
+          {
+            id: 'BK-208',
+            title: 'Lawak Kampus: Jilid 54',
+            author: 'Keith',
+            category: 'Comic',
+            price: 16,
+            stock: 30,
+            bestseller: false,
+            image: 'LawakKampus_54.jpg',
+          },
+          {
+            id: 'BK-209',
+            title: 'Solo Leveling, Vol. 1',
+            author: 'Chugong & DUBU',
+            category: 'Comic',
+            price: 55,
+            stock: 22,
+            bestseller: true,
+            image: 'soloLavelling_vol1.png',
+          },
+          {
+            id: 'BK-210',
+            title: 'Midnight Patrol Comic Annual',
+            author: 'Devon Brooks',
+            category: 'Comic',
+            price: 28,
+            stock: 42,
+            bestseller: false,
+            image: coverUrl('Comic Annual', 'ae1818', 'ffffff'),
+          },
+          {
+            id: 'BK-211',
+            title: 'Skyward Heroes Graphic Novel',
+            author: 'Kenji Sato',
+            category: 'Comic',
+            price: 34,
+            stock: 29,
+            bestseller: false,
+            image: coverUrl('Graphic Novel', '923f08', 'ffffff'),
+          },
+          {
+            id: 'BK-301',
+            title: 'Letters From a Quiet Harbor',
+            author: 'Hannah Miller',
+            category: 'Fiction',
+            price: 36,
+            stock: 46,
+            bestseller: false,
+            image: coverUrl('Fiction Novel', '2a52a8', 'ffffff'),
+          },
+          {
+            id: 'BK-302',
+            title: 'The Last Train to Rosewood',
+            author: 'Oliver Grant',
+            category: 'Fiction',
+            price: 39,
+            stock: 31,
+            bestseller: false,
+            image: coverUrl('Rosewood Story', '763205', 'fde68a'),
+          },
+          {
+            id: 'BK-303',
+            title: 'A Flicker in the Dark',
+            author: 'Stacy Willingham',
+            category: 'Fiction',
+            price: 46,
+            stock: 26,
+            bestseller: true,
+            image: 'A_Flicker_in_the_Dark.png',
+          },
+          {
+            id: 'BK-304',
+            title: 'Fang Fiction',
+            author: 'Kate Stayman-London',
+            category: 'Fiction',
+            price: 42,
+            stock: 21,
+            bestseller: false,
+            image: 'Fang_Fiction.png',
+          },
+          {
+            id: 'BK-305',
+            title: 'Take My Hand',
+            author: 'Dolen Perkins-Valdez',
+            category: 'Fiction',
+            price: 45,
+            stock: 18,
+            bestseller: false,
+            image: 'TakeMyHand.png',
+          },
+          {
+            id: 'BK-306',
+            title: 'To the Bright Edge of the World',
+            author: 'Eowyn Ivey',
+            category: 'Fiction',
+            price: 49,
+            stock: 16,
+            bestseller: false,
+            image: 'The_bright_edge_of_the_world.png',
+          },
+          {
+            id: 'BK-307',
+            title: 'The Maid',
+            author: 'Nita Prose',
+            category: 'Fiction',
+            price: 44,
+            stock: 30,
+            bestseller: true,
+            image: 'The_Maid.png',
+          },
+          {
+            id: 'BK-401',
+            title: 'A History of Malaysia',
+            author: 'Barbara Watson Andaya & Leonard Y. Andaya',
+            category: 'Education',
+            price: 54,
+            stock: 26,
+            bestseller: false,
+            image: 'Ahistory_ofMalaysia.png',
+          },
+          {
+            id: 'BK-402',
+            title: 'Cambridge Essential English Dictionary',
+            author: 'Cambridge University Press',
+            category: 'Education',
+            price: 46,
+            stock: 38,
+            bestseller: false,
+            image: 'Cambridge_englishDictionary.png',
+          },
+          {
+            id: 'BK-403',
+            title: 'The Encyclopedia of Malaysia: Early Modern History (1800–1940)',
+            author: 'Dr Cheah Boon Kheng',
+            category: 'Education',
+            price: 68,
+            stock: 18,
+            bestseller: false,
+            image: 'Malaysiaearly_modern_History.png',
+          },
+          {
+            id: 'BK-404',
+            title: 'Everything You Need to Ace Math in One Big Fat Notebook',
+            author: 'Workman Publishing',
+            category: 'Education',
+            price: 49,
+            stock: 41,
+            bestseller: true,
+            image: 'Math.png',
+          },
+          {
+            id: 'BK-405',
+            title: 'Practical Everyday English',
+            author: 'Steven Collins',
+            category: 'Education',
+            price: 42,
+            stock: 33,
+            bestseller: false,
+            image: 'PracticalEveryday_english.png',
+          },
+          {
+            id: 'BK-406',
+            title: "Science in Today's World: Earth and Life",
+            author: 'Shila Rose D. Sia & Lea Amor S. Cortez',
+            category: 'Education',
+            price: 52,
+            stock: 29,
+            bestseller: false,
+            image: 'Science_inTodayWorld.png',
+          },
+          {
+            id: 'BK-407',
+            title: 'The Science Book',
+            author: 'DK Publishing',
+            category: 'Education',
+            price: 59,
+            stock: 24,
+            bestseller: true,
+            image: 'TheScienceBook.png',
+          },
+          {
+            id: 'BK-408',
+            title: 'Principles of Modern Science & Logic',
+            author: 'Dr. Samuel Reid',
+            category: 'Education',
+            price: 64,
+            stock: 9,
+            bestseller: false,
+            image: coverUrl('Science Guide', '18336d', 'fde68a'),
+          },
+          {
+            id: 'BK-409',
+            title: 'World History & Civic Studies Workbook',
+            author: 'Nadia Karim',
+            category: 'Education',
+            price: 48,
+            stock: 45,
+            bestseller: false,
+            image: coverUrl('Study Workbook', '7d0f0f', 'ffffff'),
+          },
+          {
+            id: 'BK-501',
+            title: "A Good Girl's Guide to Murder",
+            author: 'Holly Jackson',
+            category: 'Mystery',
+            price: 45,
+            stock: 32,
+            bestseller: true,
+            image: 'AGoodGirl_GuidetoMurder.png',
+          },
+          {
+            id: 'BK-502',
+            title: 'The Housemaid',
+            author: 'Freida McFadden',
+            category: 'Mystery',
+            price: 43,
+            stock: 28,
+            bestseller: true,
+            image: 'TheHousemaid.png',
+          },
+          {
+            id: 'BK-503',
+            title: 'The Perfect Nanny',
+            author: 'Leïla Slimani',
+            category: 'Mystery',
+            price: 41,
+            stock: 20,
+            bestseller: false,
+            image: 'ThePerfect_Nanny.jpg',
+          },
+          {
+            id: 'BK-504',
+            title: 'The Talented Mr. Ripley',
+            author: 'Patricia Highsmith',
+            category: 'Mystery',
+            price: 46,
+            stock: 25,
+            bestseller: false,
+            image: 'TheTalented_MrRipley.png',
+          },
+          {
+            id: 'BK-505',
+            title: 'When No One Is Watching',
+            author: 'Alyssa Cole',
+            category: 'Mystery',
+            price: 44,
+            stock: 23,
+            bestseller: true,
+            image: 'WhenNoOne_isWatching.png',
+          },
+          {
+            id: 'BK-506',
+            title: 'The Clockmaker of Baker Street',
+            author: 'Arthur Sterling',
+            category: 'Mystery',
+            price: 42,
+            stock: 27,
+            bestseller: false,
+            image: coverUrl('Mystery Novel', '10234d', 'fde68a'),
+          },
+          {
+            id: 'BK-507',
+            title: 'Shadows Over Sapphire Bay',
+            author: 'Clara Vance',
+            category: 'Mystery',
+            price: 44,
+            stock: 22,
+            bestseller: false,
+            image: coverUrl('Sapphire Bay', '923f08', 'fffdf9'),
+          },
+        ],
+        orders: [
+          {
+            id: 'ORD-8841',
+            customerUsername: 'daniel_lim',
+            patron: 'Daniel Lim',
+            phone: '012-489 2210',
+            address: 'No. 18, Jalan SS 15/4B, Subang Jaya, 47500 Selangor',
+            deliveryMethod: 'Standard Delivery (3–5 Days)',
+            paymentMethod: 'Online Banking (FPX — Maybank2u)',
+            tome: 'Fourth Wing (x1)',
+            total: 56,
+            status: 'Shipped',
+          },
+          {
+            id: 'ORD-8842',
+            customerUsername: 'nurul_huda',
+            patron: 'Nurul Huda',
+            phone: '019-774 5103',
+            address: 'Apt B-12-04, Residensi Melati, Setapak, 53100 Kuala Lumpur',
+            deliveryMethod: 'Express Courier (1–2 Days)',
+            paymentMethod: "Touch 'n Go eWallet",
+            tome: 'A Court of Thorns and Roses (x1)',
+            total: 56,
+            status: 'Delivered',
+          },
+          {
+            id: 'ORD-8843',
+            customerUsername: 'daniel_lim',
+            patron: 'Daniel Lim',
+            phone: '012-489 2210',
+            address: 'No. 18, Jalan SS 15/4B, Subang Jaya, 47500 Selangor',
+            deliveryMethod: 'Standard Delivery (3–5 Days)',
+            paymentMethod: 'Credit / Debit Card (•••• 1140)',
+            tome: 'Demon Slayer: Kimetsu no Yaiba, Vol. 1 (x1), Lawak Kampus: Jilid 50 (x1)',
+            total: 58,
+            status: 'Preparing',
+          },
+          {
+            id: 'ORD-8844',
+            customerUsername: 'priya_nair',
+            patron: 'Priya Nair',
+            phone: '016-332 9084',
+            address: '42, Lorong Kelawai, Georgetown, 10250 Penang',
+            deliveryMethod: 'Standard Delivery (3–5 Days)',
+            paymentMethod: 'Online Banking (FPX — CIMB Clicks)',
+            tome: 'Letters From a Quiet Harbor (x2)',
+            total: 72,
+            status: 'Shipped',
+          },
+          {
+            id: 'ORD-8845',
+            customerUsername: 'nurul_huda',
+            patron: 'Nurul Huda',
+            phone: '019-774 5103',
+            address: 'Apt B-12-04, Residensi Melati, Setapak, 53100 Kuala Lumpur',
+            deliveryMethod: 'Standard Delivery (3–5 Days)',
+            paymentMethod: 'Cash on Delivery (COD)',
+            tome: 'Solo Leveling, Vol. 1 (x1)',
+            total: 55,
+            status: 'Delivered',
+          },
+        ],
+      };
+
+      let deptChartInstance = null;
+      let wingChartInstance = null;
+
+      // -------------------------------------------------------------------
+      // 2. NOTIFICATION / FEEDBACK BANNER HELPER (No alert() calls)
+      // -------------------------------------------------------------------
+      function showFeedback(message, type = 'info') {
+        const box = document.getElementById('feedbackBox');
+        const inner = document.getElementById('feedbackInner');
+        const msgEl = document.getElementById('feedbackMessage');
+
+        if (!box || !inner || !msgEl) return;
+
+        inner.className = 'rounded-xl px-4 py-3 border flex items-center justify-between gap-4 text-sm shadow-sm';
+        if (type === 'success') {
+          inner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+        } else if (type === 'error') {
+          inner.classList.add('bg-red-50', 'border-crimsonSeal/40', 'text-crimsonSeal');
+        } else {
+          inner.classList.add('bg-parchmentCard', 'border-amberBronze/40', 'text-arcaneNavy');
+        }
+
+        msgEl.textContent = message;
+        box.classList.remove('hidden');
+      }
+
+      document.getElementById('dismissFeedbackBtn').addEventListener('click', () => {
+        document.getElementById('feedbackBox').classList.add('hidden');
+      });
+
+      // -------------------------------------------------------------------
+      // 3. NAVIGATION & RESPONSIVE MOBILE DRAWER
+      // -------------------------------------------------------------------
+      function setActiveView(viewName) {
+        const validViews = ['dashboard', 'catalog', 'bestsellers', 'cart', 'orders', 'about', 'auth'];
+        state.currentView = validViews.includes(viewName) ? viewName : 'dashboard';
+
+        document.querySelectorAll('.view-section').forEach((sec) => {
+          sec.classList.add('hidden');
+        });
+
+        const targetSec = document.getElementById(`view-${state.currentView}`);
+        if (targetSec) {
+          targetSec.classList.remove('hidden');
+        }
+
+        // Highlight active desktop & mobile nav buttons
+        document.querySelectorAll('[data-nav]').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-nav') === state.currentView;
+          if (btn.classList.contains('nav-link')) {
+            btn.className = isMatch
+              ? 'nav-link px-3 py-2 rounded-lg text-sm font-semibold bg-amberBronze text-white shadow transition min-h-[44px] flex items-center gap-1.5'
+              : 'nav-link px-3 py-2 rounded-lg text-sm font-medium text-blue-100 hover:bg-white/10 hover:text-white transition min-h-[44px] flex items-center gap-1.5';
+          }
+          if (btn.classList.contains('mobile-nav-link')) {
+            btn.className = isMatch
+              ? 'mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-semibold bg-amberBronze text-white flex items-center min-h-[44px]'
+              : 'mobile-nav-link w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-blue-100 hover:bg-white/10 flex items-center min-h-[44px]';
+          }
+        });
+
+        closeMobileMenu();
+
+        if (state.currentView === 'dashboard') {
+          renderDashboardKPIs();
+          renderFeaturedTomes();
+          renderCharts();
+        } else if (state.currentView === 'cart') {
+          renderCart();
+        } else if (state.currentView === 'orders') {
+          renderOrders();
+        } else if (state.currentView === 'bestsellers') {
+          renderBestsellers();
+        }
+      }
+
+      function closeMobileMenu() {
+        const drawer = document.getElementById('mobileNavDrawer');
+        const ham = document.getElementById('hamburgerIcon');
+        const close = document.getElementById('closeIcon');
+        const btn = document.getElementById('mobileMenuBtn');
+        if (drawer) drawer.classList.add('hidden');
+        if (ham) ham.classList.remove('hidden');
+        if (close) close.classList.add('hidden');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        const drawer = document.getElementById('mobileNavDrawer');
+        const ham = document.getElementById('hamburgerIcon');
+        const close = document.getElementById('closeIcon');
+        const btn = document.getElementById('mobileMenuBtn');
+        const isHidden = drawer.classList.contains('hidden');
+
+        if (isHidden) {
+          drawer.classList.remove('hidden');
+          ham.classList.add('hidden');
+          close.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        } else {
+          closeMobileMenu();
+        }
+      });
+
+      document.querySelectorAll('[data-nav]').forEach((el) => {
+        el.addEventListener('click', () => {
+          setActiveView(el.getAttribute('data-nav'));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('brandLogoBtn').addEventListener('click', () => {
+        setActiveView('dashboard');
+      });
+
+      // -------------------------------------------------------------------
+      // 4. UNIFIED LOG IN LOGIC (Customer Log In vs Admin Log In)
+      // -------------------------------------------------------------------
+      function selectLoginRoleOption(role) {
+        const hiddenInput = document.getElementById('selectedLoginRole');
+        const custCard = document.getElementById('roleOptionCustomer');
+        const adminCard = document.getElementById('roleOptionAdmin');
+        const custBadge = document.getElementById('checkCustomerBadge');
+        const adminBadge = document.getElementById('checkAdminBadge');
+        const submitBtn = document.getElementById('loginSubmitBtn');
+
+        if (!hiddenInput || !custCard || !adminCard || !custBadge || !adminBadge || !submitBtn) return;
+
+        hiddenInput.value = role;
+
+        if (role === 'admin') {
+          adminCard.className =
+            'flex items-center justify-between p-3.5 rounded-xl border-2 border-crimsonSeal bg-crimsonSeal/10 text-left transition min-h-[54px]';
+          custCard.className =
+            'flex items-center justify-between p-3.5 rounded-xl border-2 border-amberBronze/30 bg-white hover:bg-parchment text-left transition min-h-[54px]';
+          adminBadge.className =
+            'w-5 h-5 rounded-full bg-crimsonSeal text-white text-xs flex items-center justify-center font-bold';
+          custBadge.className =
+            'w-5 h-5 rounded-full border border-slate-300 text-transparent text-xs flex items-center justify-center font-bold';
+          submitBtn.textContent = 'Log In as Admin';
+          submitBtn.className =
+            'w-full py-3.5 px-6 rounded-xl bg-crimsonSeal hover:bg-red-800 text-white font-semibold text-sm shadow-md transition min-h-[44px]';
+        } else {
+          custCard.className =
+            'flex items-center justify-between p-3.5 rounded-xl border-2 border-arcaneNavy bg-arcaneNavy/10 text-left transition min-h-[54px]';
+          adminCard.className =
+            'flex items-center justify-between p-3.5 rounded-xl border-2 border-amberBronze/30 bg-white hover:bg-parchment text-left transition min-h-[54px]';
+          custBadge.className =
+            'w-5 h-5 rounded-full bg-arcaneNavy text-white text-xs flex items-center justify-center font-bold';
+          adminBadge.className =
+            'w-5 h-5 rounded-full border border-slate-300 text-transparent text-xs flex items-center justify-center font-bold';
+          submitBtn.textContent = 'Log In as Customer';
+          submitBtn.className =
+            'w-full py-3.5 px-6 rounded-xl bg-arcaneNavy hover:bg-[#122652] text-white font-semibold text-sm shadow-md transition min-h-[44px]';
+        }
+      }
+
+      document.getElementById('roleOptionCustomer').addEventListener('click', () => {
+        selectLoginRoleOption('customer');
+        document.getElementById('authAlert').classList.add('hidden');
+      });
+
+      document.getElementById('roleOptionAdmin').addEventListener('click', () => {
+        selectLoginRoleOption('admin');
+        document.getElementById('authAlert').classList.add('hidden');
+      });
+
+      function updateSessionUI() {
+        const sessionDot = document.getElementById('sessionDot');
+        const sessionText = document.getElementById('sessionText');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const quickLoginBtn = document.getElementById('quickLoginShortcut');
+        const navAuthBtn = document.getElementById('navAuthBtn');
+        const mobileAuthLabel = document.getElementById('mobileAuthLabel');
+        const navOrdersBtn = document.getElementById('navOrdersBtn');
+        const mobileOrdersLabel = document.getElementById('mobileOrdersLabel');
+        const checkoutNameInput = document.getElementById('checkoutCustomerName');
+
+        if (state.currentUser) {
+          const isAdmin = state.currentUser.role === 'admin';
+          sessionDot.className = isAdmin
+            ? 'w-2.5 h-2.5 rounded-full bg-crimsonSeal inline-block'
+            : 'w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block';
+
+          sessionText.innerHTML = isAdmin
+            ? `Logged in as <strong>${escapeHtml(state.currentUser.name)}</strong> (<span class="text-crimsonSeal font-bold">Admin</span> — Full Customer Orders Access)`
+            : `Logged in as <strong>${escapeHtml(state.currentUser.name)}</strong> (<span class="text-arcaneNavy font-bold">Customer</span> — Personal Orders Only)`;
+
+          logoutBtn.classList.remove('hidden');
+          quickLoginBtn.classList.add('hidden');
+
+          if (navAuthBtn) {
+            navAuthBtn.innerHTML = `<span>${escapeHtml(state.currentUser.username)}</span>`;
+          }
+          if (mobileAuthLabel) {
+            mobileAuthLabel.textContent = `Logged In: ${state.currentUser.username}`;
+          }
+          if (navOrdersBtn) {
+            navOrdersBtn.textContent = isAdmin ? 'All Customer Orders' : 'My Orders';
+          }
+          if (mobileOrdersLabel) {
+            mobileOrdersLabel.textContent = isAdmin ? 'All Customer Orders (Admin)' : 'My Orders';
+          }
+          if (checkoutNameInput) {
+            checkoutNameInput.value = state.currentUser.name;
+          }
+        } else {
+          sessionDot.className = 'w-2.5 h-2.5 rounded-full bg-amberBronze inline-block';
+          sessionText.innerHTML =
+            'Viewing as <strong>Guest Reader</strong> — Click <strong>Log In</strong> to choose Customer or Admin access.';
+          logoutBtn.classList.add('hidden');
+          quickLoginBtn.classList.remove('hidden');
+
+          if (navAuthBtn) navAuthBtn.innerHTML = '<span>Log In</span>';
+          if (mobileAuthLabel) mobileAuthLabel.textContent = 'Log In (Customer / Admin)';
+          if (navOrdersBtn) navOrdersBtn.textContent = 'My Orders';
+          if (mobileOrdersLabel) mobileOrdersLabel.textContent = 'My Orders';
+        }
+
+        renderOrders();
+        renderDashboardKPIs();
+      }
+
+      function setAuthAlert(message, isError = true) {
+        const alertBox = document.getElementById('authAlert');
+        alertBox.className = isError
+          ? 'mb-5 rounded-xl p-3.5 text-sm border bg-red-50 border-crimsonSeal/40 text-crimsonSeal font-medium'
+          : 'mb-5 rounded-xl p-3.5 text-sm border bg-emerald-50 border-emerald-300 text-emerald-900 font-medium';
+        alertBox.textContent = message;
+        alertBox.classList.remove('hidden');
+      }
+
+      document.getElementById('tabLoginBtn').addEventListener('click', () => {
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('registerForm').classList.add('hidden');
+        document.getElementById('tabLoginBtn').className =
+          'w-1/2 py-2.5 rounded-lg text-sm font-semibold bg-arcaneNavy text-white shadow transition min-h-[44px]';
+        document.getElementById('tabRegisterBtn').className =
+          'w-1/2 py-2.5 rounded-lg text-sm font-semibold text-inkDark hover:bg-white/70 transition min-h-[44px]';
+        document.getElementById('authAlert').classList.add('hidden');
+      });
+
+      document.getElementById('tabRegisterBtn').addEventListener('click', () => {
+        document.getElementById('registerForm').classList.remove('hidden');
+        document.getElementById('loginForm').classList.add('hidden');
+        document.getElementById('tabRegisterBtn').className =
+          'w-1/2 py-2.5 rounded-lg text-sm font-semibold bg-arcaneNavy text-white shadow transition min-h-[44px]';
+        document.getElementById('tabLoginBtn').className =
+          'w-1/2 py-2.5 rounded-lg text-sm font-semibold text-inkDark hover:bg-white/70 transition min-h-[44px]';
+        document.getElementById('authAlert').classList.add('hidden');
+      });
+
+      document.getElementById('toggleLoginPass').addEventListener('click', () => {
+        const passInput = document.getElementById('loginPassword');
+        const btn = document.getElementById('toggleLoginPass');
+        if (passInput.type === 'password') {
+          passInput.type = 'text';
+          btn.textContent = 'Hide';
+        } else {
+          passInput.type = 'password';
+          btn.textContent = 'Show';
+        }
+      });
+
+      document.getElementById('fillCustomerDemoBtn').addEventListener('click', () => {
+        document.getElementById('tabLoginBtn').click();
+        selectLoginRoleOption('customer');
+        document.getElementById('loginUsername').value = 'daniel_lim';
+        document.getElementById('loginPassword').value = 'Reader123!';
+        setAuthAlert('Customer credentials filled. Click "Log In as Customer" to continue.', false);
+      });
+
+      document.getElementById('fillAdminDemoBtn').addEventListener('click', () => {
+        document.getElementById('tabLoginBtn').click();
+        selectLoginRoleOption('admin');
+        document.getElementById('loginUsername').value = 'eva_admin';
+        document.getElementById('loginPassword').value = 'Admin2026!';
+        setAuthAlert('Admin credentials filled. Click "Log In as Admin" to continue.', false);
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        try {
+          const selectedRole = document.getElementById('selectedLoginRole').value;
+          const username = document.getElementById('loginUsername').value.trim();
+          const password = document.getElementById('loginPassword').value;
+
+          if (!username || !password) {
+            setAuthAlert('Please enter both your username and password.', true);
+            return;
+          }
+
+          const matchedUser = state.registeredUsers.find(
+            (u) => u.username.toLowerCase() === username.toLowerCase() && u.password === password
+          );
+
+          if (!matchedUser) {
+            setAuthAlert(
+              'Invalid username or password. Try Customer "daniel_lim" / "Reader123!" or Admin "eva_admin" / "Admin2026!".',
+              true
+            );
+            return;
+          }
+
+          if (matchedUser.role !== selectedRole) {
+            const correctOptionLabel = matchedUser.role === 'admin' ? 'Admin Log In' : 'Customer Log In';
+            setAuthAlert(
+              `This account belongs to ${correctOptionLabel}. Please switch the Log In option above to "${correctOptionLabel}".`,
+              true
+            );
+            return;
+          }
+
+          state.currentUser = {
+            username: matchedUser.username,
+            name: matchedUser.name,
+            role: matchedUser.role,
+            label: matchedUser.label,
+          };
+
+          updateSessionUI();
+          setAuthAlert(`Welcome back, ${matchedUser.name}!`, false);
+          showFeedback(
+            `Logged in as ${matchedUser.name} (${matchedUser.role === 'admin' ? 'Admin' : 'Customer'}).`,
+            'success'
+          );
+
+          setTimeout(() => {
+            setActiveView(matchedUser.role === 'admin' ? 'orders' : 'dashboard');
+          }, 450);
+        } catch (err) {
+          setAuthAlert('An error occurred while logging in.', true);
+        }
+      });
+
+      document.getElementById('registerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        try {
+          const fullName = document.getElementById('regFullName').value.trim();
+          const username = document.getElementById('regUsername').value.trim();
+          const password = document.getElementById('regPassword').value;
+          const confirm = document.getElementById('regConfirm').value;
+
+          if (!fullName || username.length < 4 || password.length < 6) {
+            setAuthAlert('Please enter your full name, a username (4+ characters), and a password (6+ characters).', true);
+            return;
+          }
+
+          if (password !== confirm) {
+            setAuthAlert('Passwords do not match.', true);
+            return;
+          }
+
+          const exists = state.registeredUsers.some(
+            (u) => u.username.toLowerCase() === username.toLowerCase()
+          );
+          if (exists) {
+            setAuthAlert('That username is already taken. Please pick another.', true);
+            return;
+          }
+
+          const newUser = {
+            username,
+            password,
+            name: fullName,
+            role: 'customer',
+            label: 'Customer',
+          };
+          state.registeredUsers.push(newUser);
+          state.currentUser = {
+            username: newUser.username,
+            name: newUser.name,
+            role: 'customer',
+            label: 'Customer',
+          };
+
+          updateSessionUI();
+          setAuthAlert(`Customer account created for ${fullName}!`, false);
+          showFeedback(`Welcome to Eva Bookstore, ${fullName}!`, 'success');
+
+          setTimeout(() => {
+            setActiveView('dashboard');
+          }, 450);
+        } catch (err) {
+          setAuthAlert('Unable to complete registration.', true);
+        }
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        state.currentUser = null;
+        updateSessionUI();
+        showFeedback('You have logged out.', 'info');
+      });
+
+      document.getElementById('quickLoginShortcut').addEventListener('click', () => {
+        setActiveView('auth');
+      });
+
+      // -------------------------------------------------------------------
+      // 5. SHOPPING CART & CHECKOUT SHIPPING / PAYMENT LOGIC
+      // -------------------------------------------------------------------
+      function getCartMetrics() {
+        let totalQty = 0;
+        let subtotal = 0;
+
+        state.cart.forEach((item) => {
+          const book = state.tomes.find((t) => t.id === item.bookId);
+          if (book) {
+            totalQty += item.qty;
+            subtotal += book.price * item.qty;
+          }
+        });
+
+        return { totalQty, subtotal };
+      }
+
+      function syncCartBadges() {
+        const { totalQty, subtotal } = getCartMetrics();
+        const badgeIds = ['desktopCartBadge', 'mobileCartBadge', 'ribbonCartCount', 'heroCartCount'];
+        badgeIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(totalQty);
+        });
+
+        const kpiCartItems = document.getElementById('kpiCartItems');
+        const kpiCartSubtotal = document.getElementById('kpiCartSubtotal');
+        if (kpiCartItems) kpiCartItems.textContent = String(totalQty);
+        if (kpiCartSubtotal) kpiCartSubtotal.textContent = `RM ${subtotal}`;
+      }
+
+      window.addToCart = function (bookId, qtyToAdd = 1) {
+        const book = state.tomes.find((t) => t.id === bookId);
+        if (!book) return;
+
+        if (book.stock <= 0) {
+          showFeedback(`"${book.title}" is currently out of stock.`, 'error');
+          return;
+        }
+
+        const existing = state.cart.find((c) => c.bookId === bookId);
+        const currentInCart = existing ? existing.qty : 0;
+
+        if (currentInCart + qtyToAdd > book.stock) {
+          showFeedback(`Only ${book.stock} copies of "${book.title}" are available in stock.`, 'error');
+          return;
+        }
+
+        if (existing) {
+          existing.qty += qtyToAdd;
+        } else {
+          state.cart.push({ bookId, qty: qtyToAdd });
+        }
+
+        syncCartBadges();
+        if (state.currentView === 'cart') {
+          renderCart();
+        }
+        showFeedback(`Added "${book.title}" (x${qtyToAdd}) to your cart.`, 'success');
+      };
+
+      window.updateCartItemQty = function (bookId, delta) {
+        const idx = state.cart.findIndex((c) => c.bookId === bookId);
+        if (idx === -1) return;
+
+        const book = state.tomes.find((t) => t.id === bookId);
+        const nextQty = state.cart[idx].qty + delta;
+
+        if (nextQty <= 0) {
+          const removedTitle = book ? book.title : 'Book';
+          state.cart.splice(idx, 1);
+          syncCartBadges();
+          renderCart();
+          showFeedback(`Removed "${removedTitle}" from your cart.`, 'info');
+          return;
+        }
+
+        if (book && nextQty > book.stock) {
+          showFeedback(`Maximum available stock reached (${book.stock} copies).`, 'error');
+          return;
+        }
+
+        state.cart[idx].qty = nextQty;
+        syncCartBadges();
+        renderCart();
+      };
+
+      window.deleteCartItem = function (bookId) {
+        const idx = state.cart.findIndex((c) => c.bookId === bookId);
+        if (idx === -1) return;
+        const book = state.tomes.find((t) => t.id === bookId);
+        state.cart.splice(idx, 1);
+        syncCartBadges();
+        renderCart();
+        showFeedback(`Deleted "${book ? book.title : 'item'}" from your cart.`, 'info');
+      };
+
+      document.getElementById('toggleEditCartBtn').addEventListener('click', () => {
+        state.isCartEditing = !state.isCartEditing;
+        const panel = document.getElementById('editCartAddPanel');
+        const label = document.getElementById('editCartBtnLabel');
+
+        if (state.isCartEditing) {
+          panel.classList.remove('hidden');
+          label.textContent = 'Done Editing Cart';
+          populateEditCartDropdown();
+        } else {
+          panel.classList.add('hidden');
+          label.textContent = 'Edit Cart (Add / Delete Products)';
+        }
+        renderCart();
+      });
+
+      function populateEditCartDropdown() {
+        const select = document.getElementById('editCartProductSelect');
+        if (!select) return;
+        select.innerHTML = state.tomes
+          .map(
+            (book) =>
+              `<option value="${escapeHtml(book.id)}" ${book.stock <= 0 ? 'disabled' : ''}>
+                ${escapeHtml(book.title)} — RM ${book.price} (${book.stock} in stock)
+              </option>`
+          )
+          .join('');
+      }
+
+      document.getElementById('editCartQuickAddBtn').addEventListener('click', () => {
+        const select = document.getElementById('editCartProductSelect');
+        const qtyInput = document.getElementById('editCartQtyInput');
+        const bookId = select.value;
+        const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+        window.addToCart(bookId, qty);
+        qtyInput.value = '1';
+      });
+
+      document.getElementById('clearCartBtn').addEventListener('click', () => {
+        if (state.cart.length === 0) {
+          showFeedback('Your cart is already empty.', 'info');
+          return;
+        }
+        state.cart = [];
+        syncCartBadges();
+        renderCart();
+        showFeedback('All items deleted from your cart.', 'info');
+      });
+
+      function getShippingFee() {
+        const methodEl = document.getElementById('checkoutDeliveryMethod');
+        if (!methodEl) return 0;
+        return methodEl.value.includes('Express') ? 8 : 0;
+      }
+
+      document.getElementById('checkoutDeliveryMethod').addEventListener('change', () => {
+        renderCart();
+      });
+
+      document.getElementById('checkoutPaymentMethod').addEventListener('change', (e) => {
+        const val = e.target.value;
+        const extraContainer = document.getElementById('paymentExtraContainer');
+        const fpxField = document.getElementById('paymentFpxField');
+        const cardField = document.getElementById('paymentCardField');
+        const ewalletField = document.getElementById('paymentEwalletField');
+        const codNote = document.getElementById('paymentCodNote');
+
+        [fpxField, cardField, ewalletField, codNote].forEach((el) => el.classList.add('hidden'));
+
+        if (!val) {
+          extraContainer.classList.add('hidden');
+          return;
+        }
+
+        extraContainer.classList.remove('hidden');
+        if (val === 'Online Banking (FPX)') {
+          fpxField.classList.remove('hidden');
+        } else if (val === 'Credit / Debit Card') {
+          cardField.classList.remove('hidden');
+        } else if (val === "Touch 'n Go eWallet") {
+          ewalletField.classList.remove('hidden');
+        } else if (val === 'Cash on Delivery (COD)') {
+          codNote.classList.remove('hidden');
+        }
+      });
+
+      function renderCart() {
+        const container = document.getElementById('cartItemsContainer');
+        const { totalQty, subtotal } = getCartMetrics();
+        const shippingFee = totalQty > 0 ? getShippingFee() : 0;
+        const grandTotal = subtotal + shippingFee;
+
+        document.getElementById('summaryTotalQty').textContent = String(totalQty);
+        document.getElementById('summarySubtotal').textContent = `RM ${subtotal}`;
+
+        const shippingEl = document.getElementById('summaryShipping');
+        if (shippingEl) {
+          shippingEl.textContent = shippingFee > 0 ? `RM ${shippingFee}` : 'FREE';
+          shippingEl.className =
+            shippingFee > 0 ? 'font-semibold text-amberBronze' : 'font-semibold text-emerald-700';
+        }
+        document.getElementById('summaryGrandTotal').textContent = `RM ${grandTotal}`;
+
+        if (state.currentUser && !document.getElementById('checkoutCustomerName').value.trim()) {
+          document.getElementById('checkoutCustomerName').value = state.currentUser.name;
+        }
+
+        if (!container) return;
+
+        if (state.cart.length === 0) {
+          container.innerHTML = `
+            <div class="p-8 text-center space-y-3">
+              <p class="text-sm text-slate-600">Your shopping cart is currently empty.</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button
+                  type="button"
+                  data-nav="catalog"
+                  onclick="document.querySelector('[data-nav=\\'catalog\\']').click()"
+                  class="px-4 py-2 rounded-xl bg-arcaneNavy text-white text-xs font-semibold hover:bg-[#10234d] transition"
+                >
+                  Browse Book Catalog
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = state.cart
+          .map((item) => {
+            const book = state.tomes.find((t) => t.id === item.bookId);
+            if (!book) return '';
+            const lineTotal = book.price * item.qty;
+
+            return `
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+              state.isCartEditing ? 'bg-amberBronze/5' : ''
+            }">
+              <div class="flex items-center gap-4">
+                <img
+                  src="${escapeHtml(book.image)}"
+                  alt="${escapeHtml(book.title)}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/96x128/18336d/ffffff?text=Book';"
+                  class="w-14 h-20 object-cover rounded-lg border border-amberBronze/30 shrink-0"
+                />
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-amberBronze">
+                    ${escapeHtml(book.category)} &bull; ${escapeHtml(book.id)}
+                  </span>
+                  <h3 class="font-wizarding font-bold text-base text-inkDark leading-snug">
+                    ${escapeHtml(book.title)}
+                  </h3>
+                  <p class="text-xs text-slate-600">Unit Price: RM ${book.price}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3">
+                <!-- Quantity Stepper (+ / -) -->
+                <div class="inline-flex items-center rounded-xl border border-amberBronze/40 bg-white overflow-hidden">
+                  <button
+                    type="button"
+                    onclick="window.updateCartItemQty('${escapeHtml(book.id)}', -1)"
+                    class="px-3 py-1.5 text-sm font-bold text-arcaneNavy hover:bg-parchment min-w-[36px] min-h-[36px]"
+                    aria-label="Decrease quantity"
+                  >
+                    &minus;
+                  </button>
+                  <span class="px-3 py-1.5 text-sm font-bold text-inkDark border-x border-amberBronze/25">
+                    ${item.qty}
+                  </span>
+                  <button
+                    type="button"
+                    onclick="window.updateCartItemQty('${escapeHtml(book.id)}', 1)"
+                    class="px-3 py-1.5 text-sm font-bold text-arcaneNavy hover:bg-parchment min-w-[36px] min-h-[36px]"
+                    aria-label="Increase quantity"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <span class="font-bold text-sm text-inkDark min-w-[72px] text-right">
+                  RM ${lineTotal}
+                </span>
+
+                <!-- Delete Product Button -->
+                <button
+                  type="button"
+                  onclick="window.deleteCartItem('${escapeHtml(book.id)}')"
+                  class="px-3 py-2 rounded-xl text-xs font-semibold bg-red-50 hover:bg-crimsonSeal text-crimsonSeal hover:text-white border border-crimsonSeal/30 transition min-h-[36px]"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+          })
+          .join('');
+      }
+
+      // Place Order from Cart (Validates Shipping & Payment Details First)
+      document.getElementById('placeOrderBtn').addEventListener('click', () => {
+        if (state.cart.length === 0) {
+          showFeedback('Your cart is empty. Add at least one book before placing an order.', 'error');
+          return;
+        }
+
+        const recipientName = document.getElementById('checkoutCustomerName').value.trim();
+        const phone = document.getElementById('checkoutPhone').value.trim();
+        const streetAddress = document.getElementById('checkoutAddress').value.trim();
+        const cityPostcode = document.getElementById('checkoutCity').value.trim();
+        const stateName = document.getElementById('checkoutState').value;
+        const deliveryMethodRaw = document.getElementById('checkoutDeliveryMethod').value;
+        const paymentMethod = document.getElementById('checkoutPaymentMethod').value;
+
+        if (!recipientName) {
+          showFeedback('Please enter the Recipient Full Name in Shipping Details.', 'error');
+          document.getElementById('checkoutCustomerName').focus();
+          return;
+        }
+        if (!phone || phone.replace(/\D/g, '').length < 8) {
+          showFeedback('Please enter a valid Phone Number for delivery updates.', 'error');
+          document.getElementById('checkoutPhone').focus();
+          return;
+        }
+        if (!streetAddress) {
+          showFeedback('Please enter your Delivery Street Address.', 'error');
+          document.getElementById('checkoutAddress').focus();
+          return;
+        }
+        if (!cityPostcode) {
+          showFeedback('Please enter your City & Postcode.', 'error');
+          document.getElementById('checkoutCity').focus();
+          return;
+        }
+        if (!paymentMethod) {
+          showFeedback('Please select a Payment Method before placing your order.', 'error');
+          document.getElementById('checkoutPaymentMethod').focus();
+          return;
+        }
+
+        let paymentSummary = paymentMethod;
+        if (paymentMethod === 'Online Banking (FPX)') {
+          const bank = document.getElementById('checkoutFpxBank').value;
+          if (!bank) {
+            showFeedback('Please choose your FPX Bank to complete payment details.', 'error');
+            document.getElementById('checkoutFpxBank').focus();
+            return;
+          }
+          paymentSummary = `Online Banking (FPX — ${bank})`;
+        } else if (paymentMethod === 'Credit / Debit Card') {
+          const cardNum = document.getElementById('checkoutCardNumber').value.replace(/\s+/g, '');
+          const expiry = document.getElementById('checkoutCardExpiry').value.trim();
+          const cvv = document.getElementById('checkoutCardCvv').value.trim();
+          if (cardNum.length < 12 || !expiry || cvv.length < 3) {
+            showFeedback('Please enter valid Card Number, Expiry (MM/YY), and CVV.', 'error');
+            document.getElementById('checkoutCardNumber').focus();
+            return;
+          }
+          paymentSummary = `Credit / Debit Card (•••• ${cardNum.slice(-4)})`;
+        } else if (paymentMethod === "Touch 'n Go eWallet") {
+          const walletId = document.getElementById('checkoutEwalletId').value.trim();
+          if (!walletId) {
+            showFeedback("Please enter your Touch 'n Go eWallet registered phone/ID.", 'error');
+            document.getElementById('checkoutEwalletId').focus();
+            return;
+          }
+          paymentSummary = `Touch 'n Go eWallet (${walletId})`;
+        }
+
+        const { subtotal } = getCartMetrics();
+        const shippingFee = getShippingFee();
+        const grandTotal = subtotal + shippingFee;
+        const summaryParts = [];
+
+        state.cart.forEach((item) => {
+          const book = state.tomes.find((t) => t.id === item.bookId);
+          if (book) {
+            book.stock = Math.max(0, book.stock - item.qty);
+            summaryParts.push(`${book.title} (x${item.qty})`);
+          }
+        });
+
+        const fullAddress = `${streetAddress}, ${cityPostcode} ${stateName}`;
+        const cleanDeliveryLabel = deliveryMethodRaw.split('—')[0].trim();
+        const nextNum = 8840 + state.orders.length + 1;
+        const newOrder = {
+          id: `ORD-${nextNum}`,
+          customerUsername: state.currentUser ? state.currentUser.username : 'guest',
+          patron: recipientName,
+          phone,
+          address: fullAddress,
+          deliveryMethod: cleanDeliveryLabel,
+          paymentMethod: paymentSummary,
+          tome: summaryParts.join(', '),
+          total: grandTotal,
+          status: 'Preparing',
+        };
+
+        state.orders.unshift(newOrder);
+        state.cart = [];
+        state.isCartEditing = false;
+        document.getElementById('editCartAddPanel').classList.add('hidden');
+        document.getElementById('editCartBtnLabel').textContent = 'Edit Cart (Add / Delete Products)';
+
+        syncCartBadges();
+        renderCart();
+        renderCatalog();
+        renderOrders();
+        renderDashboardKPIs();
+        renderCharts();
+
+        showFeedback(
+          `Order ${newOrder.id} confirmed for ${recipientName}! Shipping to ${cityPostcode}, ${stateName} via ${cleanDeliveryLabel} (${paymentSummary}).`,
+          'success'
+        );
+
+        if (state.currentUser) {
+          setTimeout(() => {
+            setActiveView('orders');
+          }, 650);
+        }
+      });
+
+      // -------------------------------------------------------------------
+      // 6. ROLE-BASED ORDERS VIEW (Admin Sees All | Customer Sees Only Their Own)
+      // -------------------------------------------------------------------
+      function getRoleFilteredOrders() {
+        if (!state.currentUser) {
+          return [];
+        }
+        if (state.currentUser.role === 'admin') {
+          return state.orders;
+        }
+        return state.orders.filter(
+          (o) =>
+            o.customerUsername.toLowerCase() === state.currentUser.username.toLowerCase() ||
+            o.patron.toLowerCase() === state.currentUser.name.toLowerCase()
+        );
+      }
+
+      function renderOrders() {
+        const tbody = document.getElementById('ordersTableBody');
+        const guestNotice = document.getElementById('guestOrdersNotice');
+        const tableWrapper = document.getElementById('ordersTableWrapper');
+        const badge = document.getElementById('ordersAccessBadge');
+        const heading = document.getElementById('ordersPageHeading');
+        const desc = document.getElementById('ordersPageDescription');
+        const actionHeader = document.getElementById('ordersActionColHeader');
+
+        if (!tbody) return;
+
+        if (!state.currentUser) {
+          if (guestNotice) guestNotice.classList.remove('hidden');
+          if (tableWrapper) tableWrapper.classList.add('hidden');
+          if (badge) badge.textContent = 'Access Restricted • Guest View';
+          if (heading) heading.textContent = 'Customer Orders';
+          if (desc) desc.textContent = 'Please log in as a Customer to see your own orders, or as Admin to view all orders.';
+          return;
+        }
+
+        if (guestNotice) guestNotice.classList.add('hidden');
+        if (tableWrapper) tableWrapper.classList.remove('hidden');
+
+        const isAdmin = state.currentUser.role === 'admin';
+        if (badge) {
+          badge.textContent = isAdmin
+            ? 'Admin Mode • Viewing All Customer Orders'
+            : `Customer Mode • Viewing Only ${state.currentUser.name}'s Orders`;
+        }
+        if (heading) {
+          heading.textContent = isAdmin ? 'All Customer Orders (Admin)' : 'My Orders';
+        }
+        if (desc) {
+          desc.textContent = isAdmin
+            ? 'You are logged in as Admin. Inspect all customer orders, shipping addresses, payment methods, and update delivery status.'
+            : 'You are logged in as a Customer. Only orders placed by your account are displayed here.';
+        }
+        if (actionHeader) {
+          actionHeader.textContent = isAdmin ? 'Admin Status Update' : 'Order Info';
+        }
+
+        const roleOrders = getRoleFilteredOrders();
+        const visibleOrders =
+          state.orderFilter === 'All'
+            ? roleOrders
+            : roleOrders.filter((o) => o.status === state.orderFilter);
+
+        if (visibleOrders.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="7" class="py-8 px-4 text-center text-slate-500">No orders found for this filter.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = visibleOrders
+          .map((order) => {
+            let badgeClass = 'bg-amber-100 text-amberBronze';
+            if (order.status === 'Shipped') {
+              badgeClass = 'bg-blue-100 text-arcaneNavy';
+            } else if (order.status === 'Delivered') {
+              badgeClass = 'bg-emerald-100 text-emerald-800';
+            }
+
+            const actionCell = isAdmin
+              ? `<button
+                  type="button"
+                  onclick="window.cycleOrderStatus('${escapeHtml(order.id)}')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amberBronze hover:bg-[#763205] text-white transition"
+                >
+                  Next Status
+                </button>`
+              : `<span class="text-xs font-medium text-slate-500">Customer Copy</span>`;
+
+            return `
+            <tr class="hover:bg-parchment/80 transition align-top">
+              <td class="py-3.5 px-4 font-mono text-xs font-bold text-arcaneNavy whitespace-nowrap">${escapeHtml(order.id)}</td>
+              <td class="py-3.5 px-4">
+                <span class="font-semibold text-inkDark block">${escapeHtml(order.patron)}</span>
+                <span class="text-xs text-slate-500">${escapeHtml(order.phone || '—')}</span>
+              </td>
+              <td class="py-3.5 px-4 text-slate-700 max-w-xs">${escapeHtml(order.tome)}</td>
+              <td class="py-3.5 px-4 text-xs text-slate-700 max-w-xs">
+                <span class="block">${escapeHtml(order.address || '—')}</span>
+                <span class="text-[11px] font-semibold text-amberBronze mt-0.5 block">${escapeHtml(order.deliveryMethod || 'Standard Delivery')}</span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <span class="font-bold text-inkDark block">RM ${order.total}</span>
+                <span class="text-[11px] text-slate-600">${escapeHtml(order.paymentMethod || 'Online Banking')}</span>
+              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeClass}">
+                  ${escapeHtml(order.status)}
+                </span>
+              </td>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap">${actionCell}</td>
+            </tr>
+          `;
+          })
+          .join('');
+      }
+
+      window.cycleOrderStatus = function (orderId) {
+        if (!state.currentUser || state.currentUser.role !== 'admin') {
+          showFeedback('Only Admin accounts can update customer order status.', 'error');
+          return;
+        }
+
+        const order = state.orders.find((o) => o.id === orderId);
+        if (!order) return;
+
+        const stages = ['Preparing', 'Shipped', 'Delivered'];
+        const idx = stages.indexOf(order.status);
+        order.status = stages[(idx + 1) % stages.length];
+
+        renderOrders();
+        renderDashboardKPIs();
+        showFeedback(`Admin updated Order ${order.id} status to "${order.status}".`, 'info');
+      };
+
+      document.querySelectorAll('[data-order-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.orderFilter = btn.getAttribute('data-order-filter');
+          document.querySelectorAll('[data-order-filter]').forEach((b) => {
+            const active = b.getAttribute('data-order-filter') === state.orderFilter;
+            b.className = active
+              ? 'order-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-arcaneNavy text-white min-h-[40px]'
+              : 'order-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-parchment text-inkDark border border-amberBronze/30 min-h-[40px]';
+          });
+          renderOrders();
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 7. DASHBOARD KPIs, FEATURED BOOKS, BESTSELLERS & CHARTS
+      // -------------------------------------------------------------------
+      function renderDashboardKPIs() {
+        const totalTitles = state.tomes.length;
+        const totalCopies = state.tomes.reduce((sum, item) => sum + item.stock, 0);
+        const lowStockCount = state.tomes.filter((item) => item.stock < 12).length;
+        const visibleOrders = getRoleFilteredOrders();
+
+        document.getElementById('kpiTotalTitles').textContent = String(totalTitles);
+        document.getElementById('kpiTotalCopies').textContent = String(totalCopies);
+        document.getElementById('kpiLowStockCount').textContent = String(lowStockCount);
+
+        const seeAllLink = document.getElementById('featuredSeeAllLink');
+        if (seeAllLink) {
+          seeAllLink.innerHTML = `See full catalog (${totalTitles} books) &rarr;`;
+        }
+
+        const kpiOrdersTitle = document.getElementById('kpiOrdersTitle');
+        const kpiActiveOrders = document.getElementById('kpiActiveOrders');
+        const kpiOrdersSub = document.getElementById('kpiOrdersSub');
+
+        if (!state.currentUser) {
+          kpiOrdersTitle.textContent = 'Orders Portal';
+          kpiActiveOrders.textContent = 'Locked';
+          kpiOrdersSub.textContent = 'Log in to view your orders';
+        } else if (state.currentUser.role === 'admin') {
+          kpiOrdersTitle.textContent = 'All Customer Orders';
+          kpiActiveOrders.textContent = String(visibleOrders.length);
+          kpiOrdersSub.textContent = 'Admin full access active';
+        } else {
+          kpiOrdersTitle.textContent = 'My Orders';
+          kpiActiveOrders.textContent = String(visibleOrders.length);
+          kpiOrdersSub.textContent = `Orders for ${state.currentUser.name}`;
+        }
+      }
+
+      function renderFeaturedTomes() {
+        const grid = document.getElementById('featuredGrid');
+        if (!grid) return;
+
+        // Showcase a mix of Fantasy and newly added Comic favorites
+        const featuredIds = ['BK-101', 'BK-201', 'BK-209'];
+        const featured = featuredIds
+          .map((id) => state.tomes.find((t) => t.id === id))
+          .filter(Boolean);
+
+        grid.innerHTML = featured
+          .map(
+            (tome) => `
+          <div class="rounded-xl bg-parchment p-4 border border-amberBronze/25 flex flex-col sm:flex-row gap-4 justify-between">
+            <img
+              src="${escapeHtml(tome.image)}"
+              alt="${escapeHtml(tome.title)} cover"
+              onerror="this.onerror=null;this.src='https://placehold.co/120x160/18336d/ffffff?text=Book';"
+              class="w-20 h-28 object-contain bg-white rounded-lg border border-amberBronze/30 shrink-0 self-center sm:self-start p-1"
+            />
+            <div class="flex-1 flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-arcaneNavy/10 text-arcaneNavy">
+                    ${escapeHtml(tome.category)}
+                  </span>
+                  <span class="text-xs font-bold text-crimsonSeal">RM ${tome.price}</span>
+                </div>
+                <h3 class="font-wizarding font-bold text-sm sm:text-base text-inkDark leading-snug">${escapeHtml(tome.title)}</h3>
+                <p class="text-xs text-slate-600 mt-0.5">by ${escapeHtml(tome.author)}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-amberBronze/15 text-xs">
+                <span class="font-medium ${tome.stock < 12 ? 'text-crimsonSeal font-bold' : 'text-slate-700'}">
+                  ${tome.stock} in stock
+                </span>
+                <button
+                  type="button"
+                  onclick="window.addToCart('${escapeHtml(tome.id)}', 1)"
+                  class="px-3 py-1.5 rounded-lg bg-arcaneNavy hover:bg-[#10234d] text-white font-semibold transition"
+                >
+                  + Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+      }
+
+      function renderBestsellers() {
+        const grid = document.getElementById('bestsellersGrid');
+        if (!grid) return;
+
+        const picks = state.tomes.filter((t) => t.bestseller);
+        grid.innerHTML = picks
+          .map(
+            (book) => `
+          <article class="bg-parchment rounded-2xl p-4 border border-amberBronze/25 flex flex-col justify-between gap-3">
+            <div>
+              <div class="w-full h-52 bg-white rounded-xl border border-amberBronze/20 mb-3 flex items-center justify-center overflow-hidden p-2">
+                <img
+                  src="${escapeHtml(book.image)}"
+                  alt="${escapeHtml(book.title)}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/320x420/18336d/ffffff?text=Bestseller';"
+                  class="h-full w-auto max-w-full object-contain rounded"
+                />
+              </div>
+              <span class="text-[11px] font-bold uppercase text-amberBronze">${escapeHtml(book.category)}</span>
+              <h3 class="font-wizarding font-bold text-base text-inkDark mt-0.5">${escapeHtml(book.title)}</h3>
+              <p class="text-xs text-slate-600">by ${escapeHtml(book.author)}</p>
+            </div>
+            <div class="pt-3 border-t border-amberBronze/20 flex items-center justify-between">
+              <span class="font-bold text-sm text-crimsonSeal">RM ${book.price}</span>
+              <button
+                type="button"
+                onclick="window.addToCart('${escapeHtml(book.id)}', 1)"
+                class="px-3.5 py-2 rounded-xl bg-crimsonSeal hover:bg-red-800 text-white text-xs font-semibold transition"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+      }
+
+      // Bundle Add-to-Cart Handlers
+      document.getElementById('addFantasyBundleBtn').addEventListener('click', () => {
+        window.addToCart('BK-101', 1);
+        window.addToCart('BK-102', 1);
+        window.addToCart('BK-103', 1);
+        showFeedback('Added Dragon & Fae Starter Set (3 books) to your cart!', 'success');
+      });
+
+      document.getElementById('addComicBundleBtn').addEventListener('click', () => {
+        window.addToCart('BK-201', 1);
+        window.addToCart('BK-209', 1);
+        window.addToCart('BK-206', 1);
+        showFeedback('Added Manga & Lawak Kampus Set (3 books) to your cart!', 'success');
+      });
+
+      document.getElementById('addStudyBundleBtn').addEventListener('click', () => {
+        window.addToCart('BK-408', 1);
+        window.addToCart('BK-409', 1);
+        showFeedback('Added Academic Excellence Set (2 books) to your cart!', 'success');
+      });
+
+      function getDepartmentAggregates() {
+        const categories = ['Fantasy', 'Comic', 'Fiction', 'Education', 'Mystery'];
+
+        return categories.map((cat) => {
+          const matching = state.tomes.filter((t) => t.category === cat);
+          const copies = matching.reduce((sum, t) => sum + t.stock, 0);
+          const revenue = matching.reduce((sum, t) => sum + t.price * Math.max(5, 22 - Math.floor(t.stock / 4)), 0);
+          return { cat, copies, revenue };
+        });
+      }
+
+      function renderCharts() {
+        if (typeof Chart === 'undefined') return;
+
+        const agg = getDepartmentAggregates();
+        const labels = agg.map((d) => d.cat);
+        const isRevenue = state.chartMetric === 'revenue';
+        const dataValues = agg.map((d) => (isRevenue ? d.revenue : d.copies));
+
+        const ctxDept = document.getElementById('bookstoreChart');
+        if (ctxDept) {
+          if (deptChartInstance) {
+            deptChartInstance.destroy();
+          }
+
+          deptChartInstance = new Chart(ctxDept, {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [
+                {
+                  label: isRevenue ? 'Weekly Sales (RM)' : 'Available Copies in Stock',
+                  data: dataValues,
+                  backgroundColor: ['#18336d', '#923f08', '#ae1818', '#2a52a8', '#763205'],
+                  borderRadius: 8,
+                  maxBarThickness: 52,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  display: true,
+                  labels: {
+                    color: '#121b33',
+                    font: { family: 'Inter', weight: '600' },
+                  },
+                },
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  ticks: { color: '#334155' },
+                  grid: { color: 'rgba(146, 63, 8, 0.12)' },
+                },
+                x: {
+                  ticks: { color: '#121b33', font: { size: 12, weight: '600' } },
+                  grid: { display: false },
+                },
+              },
+            },
+          });
+        }
+
+        const ctxWing = document.getElementById('wingShareChart');
+        if (ctxWing) {
+          if (wingChartInstance) {
+            wingChartInstance.destroy();
+          }
+
+          wingChartInstance = new Chart(ctxWing, {
+            type: 'doughnut',
+            data: {
+              labels: ['Fantasy & Mystery', 'Comic & Fiction', 'Education Books'],
+              datasets: [
+                {
+                  data: [45, 33, 22],
+                  backgroundColor: ['#18336d', '#923f08', '#ae1818'],
+                  borderWidth: 2,
+                  borderColor: '#fffdf9',
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '62%',
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: {
+                    boxWidth: 12,
+                    font: { size: 11, family: 'Inter' },
+                  },
+                },
+              },
+            },
+          });
+        }
+      }
+
+      document.getElementById('chartModeCopiesBtn').addEventListener('click', () => {
+        state.chartMetric = 'copies';
+        document.getElementById('chartModeCopiesBtn').className =
+          'px-3 py-1.5 rounded-lg text-xs font-semibold bg-arcaneNavy text-white transition';
+        document.getElementById('chartModeRevenueBtn').className =
+          'px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment text-inkDark border border-amberBronze/30 hover:bg-white transition';
+        renderCharts();
+      });
+
+      document.getElementById('chartModeRevenueBtn').addEventListener('click', () => {
+        state.chartMetric = 'revenue';
+        document.getElementById('chartModeRevenueBtn').className =
+          'px-3 py-1.5 rounded-lg text-xs font-semibold bg-amberBronze text-white transition';
+        document.getElementById('chartModeCopiesBtn').className =
+          'px-3 py-1.5 rounded-lg text-xs font-semibold bg-parchment text-inkDark border border-amberBronze/30 hover:bg-white transition';
+        renderCharts();
+      });
+
+      // -------------------------------------------------------------------
+      // 8. BOOK CATALOG (Search, Filter & Add to Cart)
+      // -------------------------------------------------------------------
+      function getFilteredTomes() {
+        const q = (document.getElementById('catalogSearchInput')?.value || '').trim().toLowerCase();
+        const cat = document.getElementById('catalogCategoryFilter')?.value || 'All';
+
+        return state.tomes.filter((tome) => {
+          const matchesCat = cat === 'All' || tome.category === cat;
+          const matchesQuery =
+            !q ||
+            tome.title.toLowerCase().includes(q) ||
+            tome.author.toLowerCase().includes(q) ||
+            tome.category.toLowerCase().includes(q) ||
+            tome.id.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+      }
+
+      function renderCatalog() {
+        const filtered = getFilteredTomes();
+        const grid = document.getElementById('catalogGrid');
+        const tbody = document.getElementById('catalogTableBody');
+        const countLabel = document.getElementById('catalogCountLabel');
+
+        if (countLabel) {
+          countLabel.textContent = `Showing ${filtered.length} of ${state.tomes.length} books`;
+        }
+
+        if (filtered.length === 0) {
+          if (grid) {
+            grid.innerHTML =
+              '<div class="col-span-full bg-parchmentCard rounded-2xl p-8 text-center border gold-trim text-sm text-slate-600">No books match your search or category filter.</div>';
+          }
+          if (tbody) {
+            tbody.innerHTML =
+              '<tr><td colspan="7" class="py-6 px-4 text-center text-slate-500">No matching books found.</td></tr>';
+          }
+          return;
+        }
+
+        if (grid) {
+          grid.innerHTML = filtered
+            .map((tome) => {
+              const isLow = tome.stock < 12;
+              return `
+              <article class="bg-parchmentCard rounded-2xl p-4 border gold-trim shadow-sm flex flex-col justify-between gap-4">
+                <div>
+                  <div class="relative mb-3 overflow-hidden rounded-xl border border-amberBronze/20 bg-parchment h-56 flex items-center justify-center p-2">
+                    <img
+                      src="${escapeHtml(tome.image)}"
+                      alt="${escapeHtml(tome.title)}"
+                      onerror="this.onerror=null;this.src='https://placehold.co/320x420/18336d/ffffff?text=Book+Cover';"
+                      class="h-full w-auto max-w-full object-contain rounded shadow-sm"
+                    />
+                    <span class="absolute top-2 left-2 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-arcaneNavy text-white shadow">
+                      ${escapeHtml(tome.category)}
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-xs font-mono text-slate-500">${escapeHtml(tome.id)}</span>
+                    <span class="text-sm font-bold text-amberBronze">RM ${tome.price}</span>
+                  </div>
+                  <h3 class="font-wizarding font-bold text-base text-inkDark leading-snug">
+                    ${escapeHtml(tome.title)}
+                  </h3>
+                  <p class="text-xs text-slate-600 mt-1">Author: ${escapeHtml(tome.author)}</p>
+                </div>
+
+                <div class="pt-3 border-t border-amberBronze/20 flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold ${isLow ? 'text-crimsonSeal' : 'text-emerald-800'}">
+                    ${isLow ? `Low Stock (${tome.stock})` : `${tome.stock} in stock`}
+                  </span>
+                  <button
+                    type="button"
+                    onclick="window.addToCart('${escapeHtml(tome.id)}', 1)"
+                    ${tome.stock <= 0 ? 'disabled' : ''}
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white transition min-h-[38px] ${
+                      tome.stock <= 0
+                        ? 'bg-slate-400 cursor-not-allowed'
+                        : 'bg-crimsonSeal hover:bg-red-800'
+                    }"
+                  >
+                    ${tome.stock <= 0 ? 'Sold Out' : '+ Add to Cart'}
+                  </button>
+                </div>
+              </article>
+            `;
+            })
+            .join('');
+        }
+
+        if (tbody) {
+          tbody.innerHTML = filtered
+            .map((tome) => {
+              const isLow = tome.stock < 12;
+              return `
+              <tr class="hover:bg-parchment/80 transition">
+                <td class="py-3 px-4 font-mono text-xs font-semibold text-arcaneNavy">${escapeHtml(tome.id)}</td>
+                <td class="py-3 px-4 font-semibold text-inkDark">
+                  <div class="flex items-center gap-3">
+                    <img
+                      src="${escapeHtml(tome.image)}"
+                      alt="${escapeHtml(tome.title)}"
+                      onerror="this.onerror=null;this.src='https://placehold.co/64x84/18336d/ffffff?text=Book';"
+                      class="w-10 h-14 object-contain bg-parchment rounded border border-amberBronze/25 shrink-0 p-0.5"
+                    />
+                    <span>${escapeHtml(tome.title)}</span>
+                  </div>
+                </td>
+                <td class="py-3 px-4 text-slate-700">${escapeHtml(tome.author)}</td>
+                <td class="py-3 px-4 text-xs font-semibold text-amberBronze">${escapeHtml(tome.category)}</td>
+                <td class="py-3 px-4 font-semibold">RM ${tome.price}</td>
+                <td class="py-3 px-4">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${
+                    isLow ? 'bg-red-100 text-crimsonSeal' : 'bg-blue-50 text-arcaneNavy'
+                  }">
+                    ${tome.stock}
+                  </span>
+                </td>
+                <td class="py-3 px-4 text-right">
+                  <button
+                    type="button"
+                    onclick="window.addToCart('${escapeHtml(tome.id)}', 1)"
+                    ${tome.stock <= 0 ? 'disabled' : ''}
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-arcaneNavy hover:bg-[#10234d] text-white disabled:bg-slate-400"
+                  >
+                    + Add to Cart
+                  </button>
+                </td>
+              </tr>
+            `;
+            })
+            .join('');
+        }
+      }
+
+      document.getElementById('catalogSearchInput').addEventListener('input', renderCatalog);
+      document.getElementById('catalogCategoryFilter').addEventListener('change', renderCatalog);
+
+      // -------------------------------------------------------------------
+      // 9. SAFE HTML ESCAPE & INITIALIZATION
+      // -------------------------------------------------------------------
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function initApp() {
+        selectLoginRoleOption('customer');
+        syncCartBadges();
+        updateSessionUI();
+        renderDashboardKPIs();
+        renderFeaturedTomes();
+        renderCatalog();
+        renderBestsellers();
+        renderCart();
+        renderOrders();
+        renderCharts();
+        setActiveView('dashboard');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
